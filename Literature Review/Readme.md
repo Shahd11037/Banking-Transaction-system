@@ -26,6 +26,7 @@
   - [1. UI Automation Testing (Selenium & TestNG)](#1-ui-automation-testing-selenium--testng)
   - [2. API Functional & Negative Testing (Postman)](#2-api-functional--negative-testing-postman)
 - [📊 Summary Matrix](#-summary-matrix)
+-  [📚 References](#-references)
 
 ---
 
@@ -129,6 +130,7 @@ Comprehensive API verification was executed against the **Trello REST API**, com
 +-----------------------------------+-----------------------------------------------+
 ---
 
+---
 
 ## 📚 References
 
