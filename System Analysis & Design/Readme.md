@@ -1,171 +1,63 @@
-🏦 Nexus Bank — System Analysis & Design
+<div align="center">
 
-Welcome to the System Analysis & Design documentation for the Bank Transaction System (Nexus Bank). This directory contains the architectural blueprints, database schemas, object-oriented models, and functional requirements that power the application.
+# 🏦 Nexus Bank — Bank Transaction System
 
-📄 Full Documentation: System Analysis & Design.pdf
+**A robust, enterprise-grade banking backend architecture built with clean Object-Oriented Design Patterns, Layered Architecture, and real-time Fraud Detection.**
 
-📑 Table of Contents
+[![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/en-us/sql-server)
+[![JDBC](https://img.shields.io/badge/JDBC-Database%20Connectivity-007396?style=for-the-badge&logo=java&logoColor=white)]()
+[![OpenPDF](https://img.shields.io/badge/OpenPDF-Statement%20Export-E34F26?style=for-the-badge&logo=adobe-acrobat-reader&logoColor=white)](https://github.com/LibrePDF/OpenPDF)
+[![Architecture](https://img.shields.io/badge/Architecture-Layered%20%26%20Clean-2EA44F?style=for-the-badge)]()
 
-System Overview
+</div>
 
-Use Case Diagram
+---
 
-Class Diagram & Design Patterns
+## 📋 Table of Contents
+- [Overview](#-overview)
+- [Key Features & Role-Based Access](#-key-features--role-based-access)
+- [System Architecture](#-system-architecture)
+- [Design Patterns Applied](#-design-patterns-applied)
+- [Database Schema (ERD)](#-database-schema-erd)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
 
-Entity Relationship Diagram (ERD)
+---
 
-System Architecture
+## 🌟 Overview
 
-🎯 System Overview
+**Nexus Bank** is a comprehensive **Bank Transaction System** engineered to handle core banking operations securely and efficiently. It supports both **RESTful API clients** (secured via token authentication) and an interactive **Console CLI**, backed by a relational **Microsoft SQL Server** database via **JDBC**.
 
-The Bank Transaction System is a secure, multi-layered banking application designed to handle customer accounts, financial transactions, fraud detection, and administrative auditing. It supports both a RESTful API and a Console CLI, backed by a SQL Server relational database (BankDB).
+The system enforces strict business rules—including daily transfer limits, account lockout policies after 3 failed login attempts, automated monthly interest/fee adjustments, real-time fraud detection alerts, and downloadable PDF bank statements.
 
-🎭 1. Use Case Diagram
+---
 
-The Use Case Diagram defines the interactions between the three primary actors and the system boundaries:
+## 🔐 Key Features & Role-Based Access
 
-Actors & Capabilities
+| Role | Capabilities & Use Cases |
+| :--- | :--- |
+| **👤 Guest** | • Register a new customer profile<br>• Login to the system *(automatically locks account after **3 failed attempts**)* |
+| **💳 Customer** | • Open **Savings** or **Checking** accounts<br>• View accounts list, account details, and account statistics<br>• **Deposit**, **Withdraw**, and **Transfer Money** *(enforces daily outflow limits & triggers fraud detection checks)*<br>• View full transaction history & **Download PDF Statements** |
+| **🛡️ Admin** | • Open accounts on behalf of customers & unlock locked user accounts<br>• Apply **monthly interest & maintenance fees** across all accounts<br>• View **Admin Dashboard** (Total Deposits, Total Withdrawals, Cash Flow Charts, Financial Summary)<br>• Filter transactions by type/date & inspect system-wide **Audit Logs** |
 
-👤 Guest:
+---
 
-Register: Create a new customer profile and login credentials.
+## 🏗️ System Architecture
 
-Login: Authenticate into the system («extend» Lock User After 3 Failed Logins).
+The application follows a strict **Multi-Layered Architecture** ensuring separation of concerns, maintainability, and testability:
 
-💳 Customer (Inherits from Guest):
-
-Account Management: Open Account (Savings/Checking), View Accounts, View Account Details, View Account Statistics.
-
-Statements & History: View Transaction History, Download PDF Statement.
-
-Core Banking Operations:
-
-Deposit («extend» Raise Fraud Alert)
-
-Withdraw («extend» Raise Fraud Alert)
-
-Transfer Money («include» Check Daily Limit, «extend» Raise Fraud Alert)
-
-Logout: Terminate the active session.
-
-🛡️ Admin:
-
-User & Account Control: Open Account for Customer, Unlock User, View Active Account Information.
-
-Financial Operations: Apply Monthly Interest and Fees.
-
-Monitoring & Analytics: View Admin Dashboard, View Total Deposits, View Total Withdrawals, View Cash Flow Chart, View Financial Summary.
-
-Auditing & Logs: View Audit Log, View All Transactions, Filter Transactions by Type and Date.
-
-🧩 2. Class Diagram & Design Patterns
-
-The object-oriented design enforces clean separation of concerns, strong encapsulation, and leverages industry-standard Design Patterns:
-
-Key Design Patterns Implemented
-
-Strategy Pattern (FeeInterestStrategy): Dynamically calculates monthly adjustments based on account type:
-
-SavingsInterestStrategy: Applies monthly interest rates to SavingsAccount.
-
-CheckingFeeStrategy: Calculates monthly maintenance/overdraft fees for CheckingAccount.
-
-Factory Pattern (AccountFactory): Encapsulates the instantiation logic for creating SavingsAccount and CheckingAccount objects.
-
-DAO Pattern (Data Access Objects): Decouples business logic from JDBC persistence (AccountDAO, CustomerDAO, UserDAO, TransactionDAO, AuditLogDAO).
-
-Core Domain Models
-
-User & Role (ADMIN, CUSTOMER): Manages authentication state, password hashes, failed login attempts, and lock status.
-
-Customer: Holds personal details (id, name, phone) and owns one or more Account instances (1..*).
-
-Account (Abstract): Base class containing accountNumber, balance, owner, createdAt, and adjustmentStrategy. Extended by SavingsAccount and CheckingAccount (which adds overdraftLimit and monthlyWithdrawalCount).
-
-Transaction & TransactionType (DEPOSIT, WITHDRAW, TRANSFER): Records financial movements between source and target accounts.
-
-AuditLog: Tracks security-sensitive actions, flags, and timestamps.
-
-🗄️ 3. Entity Relationship Diagram (ERD)
-
-The relational schema in SQL Server (BankDB) consists of 5 core tables:
-
-erDiagram
-    customers ||--o| users : "has login"
-    customers ||--o{ accounts : "owns"
-    accounts ||--o{ transactions : "has"
-    users ||--o{ audit_log : "logged (logical)"
-    accounts ||--o{ audit_log : "referenced (logical)"
-
-    customers {
-        int id PK
-        nvarchar name
-        nvarchar phone
-    }
-    users {
-        int id PK
-        nvarchar username
-        nvarchar password_hash
-        nvarchar role
-        int customer_id FK "NULL"
-        int failed_attempts
-        bit locked
-    }
-    accounts {
-        nvarchar account_number PK
-        int customer_id FK
-        nvarchar owner
-        nvarchar type
-        decimal balance
-        decimal overdraft_limit
-        datetime2 created_at
-    }
-    transactions {
-        int id PK
-        nvarchar account_number FK
-        nvarchar type
-        decimal amount
-        nvarchar target_account "NULL"
-        datetime2 date
-    }
-    audit_log {
-        int id PK
-        nvarchar username "Logical Ref"
-        nvarchar action
-        nvarchar details
-        nvarchar account_number "Logical Ref (NULL)"
-        nvarchar flag
-        datetime2 timestamp
-    }
-
-
-Note: In audit_log, username and account_number act as logical references (without strict foreign key constraints) to preserve historical audit trails even if user or account records are modified.
-
-🏗️ 4. System Architecture
-
-The application follows a Layered N-Tier Architecture supporting dual entry points (REST API & Console CLI):
-
+```mermaid
 flowchart TD
     Client["🌐 REST Client"] --> Security["🔒 Security Layer<br/>(TokenAuthFilter)"]
-    Security --> Controllers["🎮 Presentation Layer (Controllers)<br/>AuthController | AccountController | TransactionController | AdminController"]
-    Controllers -.->|errors| ExHandler["⚠️ GlobalExceptionHandler"]
+    Security --> Controllers["🎛️ Presentation Layer (Controllers)<br/>Auth | Account | Transaction | Admin"]
+    Controllers -.->|Errors| ExHandler["⚠️ GlobalExceptionHandler"]
     
     CLI["💻 Console CLI"] --> Services
-    Controllers --> Services["⚙️ Business Layer (Services)<br/>AuthService | BankService | AuditService | FraudDetectionService | ExportService"]
+    Controllers --> Services["⚙️ Business Logic Layer (Services)<br/>AuthService | BankService | AuditService | FraudDetectionService | ExportService"]
     
-    Services -.->|PDF Generation| OpenPDF["📄 OpenPDF Library"]
-    Services --> DAOs["💾 Data Access Layer (DAOs)<br/>AccountDAO | CustomerDAO | UserDAO | TransactionDAO | AuditLogDAO"]
+    Services -.->|PDF Generation| OpenPDF["📄 OpenPDF Engine"]
+    Services --> DAOs["🗄️ Data Access Layer (DAOs)<br/>AccountDAO | CustomerDAO | UserDAO | TransactionDAO | AuditLogDAO"]
     
     DAOs --> JDBC["🔌 DBConnection (JDBC)"]
-    JDBC --> DB[("🗄️ SQL Server (BankDB)")]
-
-
-Layer Breakdown
-
-Entry Points & Security: Incoming HTTP requests from the REST Client pass through TokenAuthFilter for token validation before reaching the controllers. Alternatively, administrators or users can interact directly via the Console CLI.
-
-Presentation Layer: Handles HTTP routing (AuthController, AccountController, TransactionController, AdminController), with centralized error handling managed by GlobalExceptionHandler.
-
-Business Layer: Houses core domain logic (BankService, AuthService), real-time anomaly checks (FraudDetectionService), system auditing (AuditService), and PDF statement generation (ExportService integrated with OpenPDF).
-
-Data Access & Persistence: Uses the DAO pattern over DBConnection (JDBC) to execute parameterized queries against SQL Server (BankDB).
+    JDBC --> DB[("🛢️ SQL Server<br/>(BankDB)")]
