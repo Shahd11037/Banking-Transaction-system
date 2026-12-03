@@ -2,13 +2,6 @@
 
 # 🏦 Breakpoint Bank — 📊 Project Planning & Management
 
-**DEPI / DEPI Industry — Project Documentation, Roadmap, Team Roles & Risk Matrix**
-
-![Program](https://img.shields.io/badge/PROGRAM-DEPI%20%2F%20DEPI%20INDUSTRY-0A66C2?style=for-the-badge)
-![Date](https://img.shields.io/badge/DATE-OCTOBER%202026-6C47FF?style=for-the-badge)
-![Stack](https://img.shields.io/badge/JAVA%2017-SPRING%20BOOT%20%7C%20SQL%202022-E67E22?style=for-the-badge)
-![QA](https://img.shields.io/badge/QA-SELENIUM%20%7C%20POSTMAN%20%7C%20JUNIT5-27AE60?style=for-the-badge)
-
 </div>
 
 ---
