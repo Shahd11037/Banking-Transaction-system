@@ -1,10 +1,67 @@
 ## 2. Literature Review
 
-📚 Literature Review — Banking Systems, Technologies & TestingWelcome to the Literature Review documentation for the Bank Transaction System. This section covers the theoretical background, industry security standards, core development stack, and software testing methodologies explored during the research phase of the project.📄 Full Document: Litrature Review.pdf📑 Table of Contents2.1 Overview of Existing Banking Systems2.1.1 Security Requirements in Banking Systems2.2 Selection of Programming Technologies2.3 Software Testing Technologies2.3.1 Selenium — UI Automation Testing2.3.2 Postman — API Testing2.4 SummaryReferences🏦 2.1 Overview of Existing Banking SystemsBanking platforms have evolved from traditional physical branches into digital ecosystems enabling electronic financial management. While simplified banking applications focus on core operations without the complexity of massive commercial platforms, they must guarantee high accuracy, security, and usability.In the context of Egypt, expanding digital financial services is a key driver for financial inclusion—spanning digital payments, electronic identification, data protection, and open banking (as highlighted in the World Bank's Egypt Digital Economy Country Assessment).Core Design PrioritiesAccurate Processing: Reliable handling of deposits, withdrawals, and fund transfers.Balance Integrity: Consistent and real-time account balance management.Data Confidentiality: Secure access control over sensitive customer profiles.Auditability: Persistent, accurate transaction histories and clear operation feedback.🔒 2.1.1 Security Requirements in Banking SystemsBecause banking applications handle sensitive personal and financial data, robust security controls are critical to preserving customer trust and system integrity:Security MechanismPurpose & Implementation StrategyPassword Encryption & ProtectionCredentials must never be stored in plain text; strong cryptographic hashing algorithms with unique salts protect against unauthorized access and brute-force attacks.Account Lockout PoliciesTemporarily locking or restricting accounts after a predefined threshold of consecutive failed login attempts to mitigate brute-force attacks.Transaction Auditing & LoggingRecording critical events (successful/failed logins, deposits, withdrawals, transfers) in audit logs to detect suspicious behavior and support incident investigation.Access ControlEnforcing strict authorization so users can only view and operate on accounts they own or are permitted to manage.💻 2.2 Selection of Programming Technologies: Java and Spring Bootflowchart LR
-    Java["☕ Java (SE)<br/>OOP, JVM Portability, Strong Typing"] --> Stack["🚀 Backend Architecture"]
-    Spring["🍃 Spring Boot<br/>Auto-Configuration, RESTful APIs, Embedded Server"] --> Stack
-    Stack --> App["🏦 Reliable & Scalable<br/>Banking System"]
-☕ JavaSelected as the primary programming language due to:Object-Oriented Principles: Encapsulation, inheritance, abstraction, and polymorphism help model banking entities (User, Account, Transaction) cleanly.Platform Independence: Runs on the Java Virtual Machine (JVM) across diverse operating environments.Strong Type System & Standard Libraries: Ensures code reliability and maintainability for multi-component business logic.🍃 Spring BootSelected as the backend framework to accelerate development and scalability:Rapid Setup: Auto-configuration and starter dependencies eliminate boilerplate setup.Embedded Web Servers: Simplifies building and deploying RESTful APIs.Modular Architecture: Streamlines request routing, transaction processing, and database integration.🧪 2.3 Software Testing TechnologiesFinancial software requires rigorous verification to ensure account balances and transaction logs remain accurate under all conditions. Two primary testing approaches were studied and applied:🌐 2.3.1 Selenium — User Interface Automation TestingSelenium WebDriver was utilized with Java and TestNG to automate browser interactions and validate end-to-end user workflows.Target Application: DemoBlaze e-commerce web platform.Architectural Pattern: Page Object Model (POM) to separate web element locators and page actions from test logic for higher reusability.Test Execution & Reporting:Organized via TestNG annotations and executed in batches using a TestNG XML suite.Integrated Extent Reports to generate detailed HTML reports featuring execution statuses, logs, and automated screenshots on test failures.Covered Scenarios: User authentication, product browsing, shopping cart management, and checkout workflows.🔌 2.3.2 Postman — API TestingPostman was employed to inspect, validate, and automate REST API requests independently of the user interface using JavaScript test assertions, environment variables, and the Collection Runner.Target Application: Trello REST API.Test Suite Scale: 59 API requests covering both positive (valid workflows) and negative (invalid inputs, unauthorized/erroneous requests) test cases across three functional modules:Functional AreaTested Operations1. Board ManagementCreating boards, retrieving board details, updating board properties, deleting boards, and validating error responses for invalid requests.2. List ManagementCreating lists inside boards, fetching list metadata, updating list details, archiving/managing lists, and negative input validation.3. Card ManagementCreating cards inside lists, retrieving card data, updating card details, moving cards across lists, deleting cards, and negative scenario handling.📝 2.4 SummaryCombining Java and Spring Boot provides a portable, object-oriented, and maintainable foundation for developing banking services. Pairing this backend stack with Selenium/TestNG for UI automation and Postman for comprehensive API validation ensures higher software quality, reliability, and resilience against functional defects.
+# Banking Transaction System & Software Testing Project
+
+A comprehensive software engineering project combining a secure **Banking Transaction System** built with **Java & Spring Boot** alongside automated **UI Testing** (Selenium) and **API Testing** (Postman) suites.
+
+---
+
+## 📋 Table of Contents
+- [Overview](#overview)
+- [Core Banking Features & Security](#core-banking-features--security)
+- [Software Testing Suites](#software-testing-suites)
+  - [UI Automation Testing (Selenium)](#1-ui-automation-testing-selenium)
+  - [API Testing (Postman)](#2-api-testing-postman)
+- [Tech Stack](#tech-stack)
+- [References](#references)
+
+---
+
+## 📖 Overview
+Modern banking systems require high accuracy, strict security, and reliable transaction processing. This project focuses on building a structured banking backend using object-oriented principles while ensuring software quality through multi-layered testing strategies covering both User Interfaces and RESTful APIs[cite: 1, 2, 3].
+
+---
+
+## 🏦 Core Banking Features & Security
+
+### Core Functionalities
+- **Account Management:** Creation and management of customer accounts[cite: 1].
+- **Transaction Processing:** Accurate handling of deposits, withdrawals, and fund transfers[cite: 1].
+- **Balance & History:** Real-time balance inquiries and consistent transaction records[cite: 1].
+
+### Security Mechanisms
+To safeguard sensitive financial data and prevent unauthorized access, the system incorporates essential security controls:
+- **Password Encryption:** Passwords are never stored in plain text; secure hashing algorithms with unique salts are enforced[cite: 2].
+- **Account Lockout Policy:** Temporary account restriction after a predefined number of consecutive failed login attempts to mitigate brute-force attacks[cite: 2].
+- **Transaction Auditing & Logging:** Comprehensive audit logs recording successful/failed logins, deposits, withdrawals, and transfers for accountability and incident investigation[cite: 2].
+- **Access Control:** Role and user-based authorization ensuring users only access permitted accounts and operations[cite: 2].
+
+---
+
+## 🧪 Software Testing Suites
+
+### 1. UI Automation Testing (Selenium)
+Automated end-to-end functional testing implemented for the **DemoBlaze** e-commerce platform using **Java**, **Selenium WebDriver**, and **TestNG**[cite: 3, 4].
+- **Design Pattern:** Built using the **Page Object Model (POM)** to separate page elements/actions from test logic for better maintainability[cite: 4].
+- **Test Execution:** Managed via TestNG annotations and XML test suites[cite: 4].
+- **Reporting:** Integrated with **Extent Reports** to generate detailed HTML execution reports with logs and failure screenshots[cite: 4].
+- **Test Coverage:** User authentication, product browsing, shopping cart operations, and checkout flows[cite: 4].
+
+### 2. API Testing (Postman)
+Comprehensive REST API validation conducted on the **Trello API**, comprising **59 API requests** covering both positive and negative test scenarios[cite: 4, 5].
+- **Automated Assertions:** JavaScript test scripts validating HTTP status codes, response payloads, and expected behaviors[cite: 4].
+- **Test Organization:** Utilizes environment/collection variables and the Postman Collection Runner[cite: 4].
+- **Test Coverage:**
+  1. **Board Management:** Creating, retrieving, updating, deleting boards, and handling invalid requests[cite: 5].
+  2. **List Management:** Creating, retrieving, updating, archiving lists, and testing negative inputs[cite: 5].
+  3. **Card Management:** Creating, retrieving, updating, moving cards between lists, deleting cards, and validating error handling[cite: 5].
+
+---
+
+## 🛠️ Tech Stack
+- **Backend Development:** Java (SE 21), Spring Boot[cite: 2, 3, 6]
+- **UI Automation:** Selenium WebDriver, TestNG, Extent Reports[cite: 3, 4]
+- **API Testing:** Postman, JavaScript (Test Scripts)[cite: 4]
 
 ---
 
