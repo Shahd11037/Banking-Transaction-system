@@ -1,63 +1,72 @@
 <div align="center">
 
-# 🏦 Nexus Bank — Bank Transaction System
+# 🏦 BREAKPOINT BANK
+### Enterprise Bank Transaction System & Core Banking Engine
 
-**A robust, enterprise-grade banking backend architecture built with clean Object-Oriented Design Patterns, Layered Architecture, and real-time Fraud Detection.**
+[![Java](https://img.shields.io/badge/Java-Core_OOP-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)]()
+[![SQL Server](https://img.shields.io/badge/SQL_Server-BankDB-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)]()
+[![Architecture](https://img.shields.io/badge/Architecture-4--Tier_Layered-2EA44F?style=for-the-badge)]()
+[![Patterns](https://img.shields.io/badge/Design_Patterns-Strategy_%7C_Factory_%7C_DAO-007396?style=for-the-badge)]()
+[![PDF Export](https://img.shields.io/badge/Statements-OpenPDF-E34F26?style=for-the-badge)]()
 
-[![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
-[![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/en-us/sql-server)
-[![JDBC](https://img.shields.io/badge/JDBC-Database%20Connectivity-007396?style=for-the-badge&logo=java&logoColor=white)]()
-[![OpenPDF](https://img.shields.io/badge/OpenPDF-Statement%20Export-E34F26?style=for-the-badge&logo=adobe-acrobat-reader&logoColor=white)](https://github.com/LibrePDF/OpenPDF)
-[![Architecture](https://img.shields.io/badge/Architecture-Layered%20%26%20Clean-2EA44F?style=for-the-badge)]()
+*A clean-architecture banking backend engineered with strict Object-Oriented principles, real-time fraud detection, automated monthly financial adjustments, and dual-interface support (REST API & Console CLI).*
 
 </div>
 
 ---
 
-## 📋 Table of Contents
-- [Overview](#-overview)
-- [Key Features & Role-Based Access](#-key-features--role-based-access)
-- [System Architecture](#-system-architecture)
-- [Design Patterns Applied](#-design-patterns-applied)
-- [Database Schema (ERD)](#-database-schema-erd)
-- [Tech Stack](#-tech-stack)
-- [Getting Started](#-getting-started)
+## 🎯 Executive Summary
+
+**Nexus Bank** is a complete financial transaction processing system designed around enterprise-grade software engineering standards. Rather than relying on monolithic scripts, the system separates **Security**, **Presentation**, **Business Logic**, and **Data Persistence** into independent, testable layers backed by **Microsoft SQL Server (`BankDB`)** via **JDBC**.
+
+> **Core Engineering Highlights:**
+> - **Dual Entry Points:** Supports both secured **REST API** clients (via `TokenAuthFilter`) and an interactive **Console CLI**.
+> - **Financial Precision:** Built using `BigDecimal` arithmetic and `LocalDateTime` auditing to guarantee zero rounding discrepancies.
+> - **Proactive Risk Control:** Enforces daily outflow limits, automatic brute-force account lockouts, and real-time fraud evaluation on every money movement.
 
 ---
 
-## 🌟 Overview
+## 👥 Actors & System Capabilities
 
-**Nexus Bank** is a comprehensive **Bank Transaction System** engineered to handle core banking operations securely and efficiently. It supports both **RESTful API clients** (secured via token authentication) and an interactive **Console CLI**, backed by a relational **Microsoft SQL Server** database via **JDBC**.
+### 1. 👤 Guest (Unauthenticated User)
+- **Account Registration:** Create a new customer profile and linked login credentials.
+- **Secure Authentication:** Login with credential verification and password hashing.
+  - *Security Extension:* Automatically **locks the user account after 3 consecutive failed login attempts**.
 
-The system enforces strict business rules—including daily transfer limits, account lockout policies after 3 failed login attempts, automated monthly interest/fee adjustments, real-time fraud detection alerts, and downloadable PDF bank statements.
+### 2. 💳 Customer (Account Holder)
+- **Account Lifecycle:** Open new **Savings** or **Checking** accounts, view all owned accounts, inspect detailed balances, and track account statistics.
+- **Core Financial Operations:**
+  - **Deposit:** Credit funds into an active account.
+  - **Withdraw:** Debit funds with balance and overdraft validation.
+  - **Transfer Money:** Peer-to-peer / inter-account fund transfers.
+  - *Automated Business Rules:* Every withdrawal and transfer automatically invokes **`Check Daily Limit`** (`<<include>>`) and triggers **`Raise Fraud Alert`** (`<<extend>>`) when suspicious patterns are detected.
+- **Reporting & Auditing:** Browse complete transaction history and export official **PDF Bank Statements** powered by **OpenPDF**.
+
+### 3. 🛡️ Admin (System & Financial Administrator)
+- **Customer & Security Management:** Open accounts on behalf of customers, unlock locked user accounts, and monitor active account metadata.
+- **Automated Monthly Processing:** Execute batch **`Apply Monthly Interest and Fees`** across all customer accounts.
+- **Executive Dashboard & Analytics:**
+  - Real-time metrics: **Total Deposits**, **Total Withdrawals**, **Cash Flow Chart**, and **Financial Summary**.
+  - **Audit & Compliance:** Inspect all system transactions, filter records by type and date, and review the immutable **Audit Log** with security flags.
 
 ---
 
-## 🔐 Key Features & Role-Based Access
+## 🏗️ 4-Tier Layered Architecture
 
-| Role | Capabilities & Use Cases |
-| :--- | :--- |
-| **👤 Guest** | • Register a new customer profile<br>• Login to the system *(automatically locks account after **3 failed attempts**)* |
-| **💳 Customer** | • Open **Savings** or **Checking** accounts<br>• View accounts list, account details, and account statistics<br>• **Deposit**, **Withdraw**, and **Transfer Money** *(enforces daily outflow limits & triggers fraud detection checks)*<br>• View full transaction history & **Download PDF Statements** |
-| **🛡️ Admin** | • Open accounts on behalf of customers & unlock locked user accounts<br>• Apply **monthly interest & maintenance fees** across all accounts<br>• View **Admin Dashboard** (Total Deposits, Total Withdrawals, Cash Flow Charts, Financial Summary)<br>• Filter transactions by type/date & inspect system-wide **Audit Logs** |
+The codebase is organized into strict architectural boundaries to ensure high cohesion and low coupling:
 
----
-
-## 🏗️ System Architecture
-
-The application follows a strict **Multi-Layered Architecture** ensuring separation of concerns, maintainability, and testability:
-
-```mermaid
-flowchart TD
-    Client["🌐 REST Client"] --> Security["🔒 Security Layer<br/>(TokenAuthFilter)"]
-    Security --> Controllers["🎛️ Presentation Layer (Controllers)<br/>Auth | Account | Transaction | Admin"]
-    Controllers -.->|Errors| ExHandler["⚠️ GlobalExceptionHandler"]
-    
-    CLI["💻 Console CLI"] --> Services
-    Controllers --> Services["⚙️ Business Logic Layer (Services)<br/>AuthService | BankService | AuditService | FraudDetectionService | ExportService"]
-    
-    Services -.->|PDF Generation| OpenPDF["📄 OpenPDF Engine"]
-    Services --> DAOs["🗄️ Data Access Layer (DAOs)<br/>AccountDAO | CustomerDAO | UserDAO | TransactionDAO | AuditLogDAO"]
-    
-    DAOs --> JDBC["🔌 DBConnection (JDBC)"]
-    JDBC --> DB[("🛢️ SQL Server<br/>(BankDB)")]
+```text
+[ REST Client ] ──▶ [ Security Layer: TokenAuthFilter ]
+                           │
+                           ▼
+[ Presentation Layer ] ──▶ AuthController | AccountController | TransactionController | AdminController
+                           │  └─ (GlobalExceptionHandler)
+                           ▼
+[ Business Layer ]     ──▶ AuthService | BankService | AuditService | FraudDetectionService | ExportService
+       ▲                   │  └─ (OpenPDF Engine)
+[ Console CLI ] ───────────┘
+                           ▼
+[ Data Access Layer ]  ──▶ AccountDAO | CustomerDAO | UserDAO | TransactionDAO | AuditLogDAO
+                           │
+                           ▼
+[ Persistence ]        ──▶ DBConnection (JDBC) ──▶ SQL Server (BankDB)
