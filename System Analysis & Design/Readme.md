@@ -1,72 +1,86 @@
 <div align="center">
 
-# 🏦 BREAKPOINT BANK
-### Enterprise Bank Transaction System & Core Banking Engine
+# 🏦 Breakpoint Bank — Bank Transaction System
 
-[![Java](https://img.shields.io/badge/Java-Core_OOP-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)]()
-[![SQL Server](https://img.shields.io/badge/SQL_Server-BankDB-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)]()
-[![Architecture](https://img.shields.io/badge/Architecture-4--Tier_Layered-2EA44F?style=for-the-badge)]()
-[![Patterns](https://img.shields.io/badge/Design_Patterns-Strategy_%7C_Factory_%7C_DAO-007396?style=for-the-badge)]()
-[![PDF Export](https://img.shields.io/badge/Statements-OpenPDF-E34F26?style=for-the-badge)]()
+[![Java](https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
+[![SQL Server](https://img.shields.io/badge/Database-SQL%20Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/sql-server)
+[![Architecture](https://img.shields.io/badge/Architecture-N--Tier%20Layered-2EA44F?style=for-the-badge)](#4-layered-system-architecture)
+[![Design Patterns](https://img.shields.io/badge/Patterns-Factory%20%7C%20Strategy%20%7C%20DAO-0969DA?style=for-the-badge)](#2-class-diagram--design-patterns)
 
-*A clean-architecture banking backend engineered with strict Object-Oriented principles, real-time fraud detection, automated monthly financial adjustments, and dual-interface support (REST API & Console CLI).*
+**Breakpoint Bank** is a comprehensive, enterprise-grade banking transaction management system engineered in **Java**. Supporting both **RESTful APIs** and a **Console CLI**, the platform connects to a **Microsoft SQL Server** database (`BankDB`) and delivers secure account management, daily transaction limit enforcement, automated fraud detection, audit logging, and PDF statement generation.
 
 </div>
 
 ---
 
-## 🎯 Executive Summary
-
-**Nexus Bank** is a complete financial transaction processing system designed around enterprise-grade software engineering standards. Rather than relying on monolithic scripts, the system separates **Security**, **Presentation**, **Business Logic**, and **Data Persistence** into independent, testable layers backed by **Microsoft SQL Server (`BankDB`)** via **JDBC**.
-
-> **Core Engineering Highlights:**
-> - **Dual Entry Points:** Supports both secured **REST API** clients (via `TokenAuthFilter`) and an interactive **Console CLI**.
-> - **Financial Precision:** Built using `BigDecimal` arithmetic and `LocalDateTime` auditing to guarantee zero rounding discrepancies.
-> - **Proactive Risk Control:** Enforces daily outflow limits, automatic brute-force account lockouts, and real-time fraud evaluation on every money movement.
-
----
-
-## 👥 Actors & System Capabilities
-
-### 1. 👤 Guest (Unauthenticated User)
-- **Account Registration:** Create a new customer profile and linked login credentials.
-- **Secure Authentication:** Login with credential verification and password hashing.
-  - *Security Extension:* Automatically **locks the user account after 3 consecutive failed login attempts**.
-
-### 2. 💳 Customer (Account Holder)
-- **Account Lifecycle:** Open new **Savings** or **Checking** accounts, view all owned accounts, inspect detailed balances, and track account statistics.
-- **Core Financial Operations:**
-  - **Deposit:** Credit funds into an active account.
-  - **Withdraw:** Debit funds with balance and overdraft validation.
-  - **Transfer Money:** Peer-to-peer / inter-account fund transfers.
-  - *Automated Business Rules:* Every withdrawal and transfer automatically invokes **`Check Daily Limit`** (`<<include>>`) and triggers **`Raise Fraud Alert`** (`<<extend>>`) when suspicious patterns are detected.
-- **Reporting & Auditing:** Browse complete transaction history and export official **PDF Bank Statements** powered by **OpenPDF**.
-
-### 3. 🛡️ Admin (System & Financial Administrator)
-- **Customer & Security Management:** Open accounts on behalf of customers, unlock locked user accounts, and monitor active account metadata.
-- **Automated Monthly Processing:** Execute batch **`Apply Monthly Interest and Fees`** across all customer accounts.
-- **Executive Dashboard & Analytics:**
-  - Real-time metrics: **Total Deposits**, **Total Withdrawals**, **Cash Flow Chart**, and **Financial Summary**.
-  - **Audit & Compliance:** Inspect all system transactions, filter records by type and date, and review the immutable **Audit Log** with security flags.
+## 📋 Table of Contents
+- [Key System Capabilities](#-key-system-capabilities)
+- [System Analysis & Design Diagrams](#-system-analysis--design-diagrams)
+  - [1. Use Case Diagram](#1-use-case-diagram)
+  - [2. Class Diagram & Design Patterns](#2-class-diagram--design-patterns)
+  - [3. Entity-Relationship Diagram (ERD)](#3-entity-relationship-diagram-erd)
+  - [4. Layered System Architecture](#4-layered-system-architecture)
+- [Tech Stack](#-tech-stack)
 
 ---
 
-## 🏗️ 4-Tier Layered Architecture
+## ✨ Key System Capabilities
 
-The codebase is organized into strict architectural boundaries to ensure high cohesion and low coupling:
+### 👤 Customer Operations
+* **Secure Authentication:** Registration and login protected by automatic account lockout after **3 failed login attempts**.
+* **Account Management:** Open and manage **Savings** and **Checking** accounts (with configurable overdraft limits), view real-time balances, and inspect account statistics.
+* **Core Banking Transactions:** Perform **Deposits**, **Withdrawals**, and **Money Transfers** with automated **Daily Outflow Limit** checks.
+* **Statements & History:** View complete transaction logs and export official account statements as **PDF documents** via **OpenPDF**.
 
-```text
-[ REST Client ] ──▶ [ Security Layer: TokenAuthFilter ]
-                           │
-                           ▼
-[ Presentation Layer ] ──▶ AuthController | AccountController | TransactionController | AdminController
-                           │  └─ (GlobalExceptionHandler)
-                           ▼
-[ Business Layer ]     ──▶ AuthService | BankService | AuditService | FraudDetectionService | ExportService
-       ▲                   │  └─ (OpenPDF Engine)
-[ Console CLI ] ───────────┘
-                           ▼
-[ Data Access Layer ]  ──▶ AccountDAO | CustomerDAO | UserDAO | TransactionDAO | AuditLogDAO
-                           │
-                           ▼
-[ Persistence ]        ──▶ DBConnection (JDBC) ──▶ SQL Server (BankDB)
+### 🛡️ Admin & Compliance Operations
+* **Executive Dashboard & Analytics:** Track total deposits, total withdrawals, cash flow charts, active account metrics, and overall financial summaries.
+* **User & Account Administration:** Open accounts on behalf of customers, unlock locked user accounts, and filter all system transactions by type and date.
+* **Monthly Financial Processing:** Batch-apply monthly interest to savings accounts and maintenance fees to checking accounts.
+* **Fraud Detection & Audit Trail:** Automated evaluation of suspicious activity (`FraudDetectionService`) to trigger fraud alerts, alongside a comprehensive `AuditLog` recording every system action.
+
+---
+
+## 📐 System Analysis & Design Diagrams
+
+### 1. Use Case Diagram
+Defines the functional boundaries and interactions across three primary actors:
+* **Guest:** Can `Register` or `Login` (extended by `Lock User After 3 Failed Logins`).
+* **Customer:** Inherits from Guest and manages accounts, statements, and transactions (`Deposit`, `Withdraw`, `Transfer Money`). High-risk transactions trigger `Raise Fraud Alert` (`«extend»`), while transfers enforce `Check Daily Limit` (`«include»`).
+* **Admin:** Oversees system compliance, unlocks users, opens customer accounts, views audit logs and cash flow analytics, and runs `Apply Monthly Interest and Fees`.
+
+### 2. Class Diagram & Design Patterns
+Structured around clean Object-Oriented principles and industry-standard design patterns:
+* **Domain Hierarchy:** An abstract `Account` entity extended by `SavingsAccount` and `CheckingAccount` (supporting `overdraftLimit` and `monthlyWithdrawalCount`), linked to `Customer`, `User` (`ADMIN` / `CUSTOMER`), `Transaction` (`DEPOSIT` / `WITHDRAW` / `TRANSFER`), and `AuditLog`.
+* **Strategy Pattern (`FeeInterestStrategy`):** Decouples monthly financial adjustments via `SavingsInterestStrategy` and `CheckingFeeStrategy`.
+* **Factory Pattern (`AccountFactory`):** Encapsulates and centralizes the creation of `SavingsAccount` and `CheckingAccount` instances.
+* **DAO & Service Layers:** `BankService`, `FraudDetectionService`, and `AuditService` coordinate business rules while delegating persistence to `AccountDAO`, `TransactionDAO`, `CustomerDAO`, `UserDAO`, and `AuditLogDAO`.
+
+### 3. Entity-Relationship Diagram (ERD)
+Hosted on **Microsoft SQL Server (`BankDB`)**, the relational schema comprises five core tables:
+
+| Table Name | Primary Key | Foreign Keys | Purpose & Columns |
+| :--- | :--- | :--- | :--- |
+| **`customers`** | `id` (`int`) | — | Stores customer profile records (`name`, `phone`). |
+| **`users`** | `id` (`int`) | `customer_id` (`NULL`) | Stores login credentials (`username`, `password_hash`), `role`, `failed_attempts`, and `locked` flag. |
+| **`accounts`** | `account_number` (`nvarchar`) | `customer_id` | Tracks `owner`, `type`, `balance`, `overdraft_limit`, and `created_at`. |
+| **`transactions`** | `id` (`int`) | `account_number`, `target_account` (`NULL`) | Logs `type`, `amount`, and `date` for all deposits, withdrawals, and transfers. |
+| **`audit_log`** | `id` (`int`) | *Logical references* | Records `username`, `action`, `details`, `account_number`, `flag`, and `timestamp` for compliance auditing. |
+
+### 4. Layered System Architecture
+The system enforces a strict **N-Tier Layered Architecture** separating interfaces, security, business logic, and persistence:
+1. **Clients:** Accepts requests from both a **REST Client** and a **Console CLI**.
+2. **Security Layer:** Intercepts incoming REST traffic via `TokenAuthFilter`.
+3. **Presentation Layer (Controllers):** Routes requests through `AuthController`, `AccountController`, `TransactionController`, and `AdminController`, with centralized error handling via `GlobalExceptionHandler`.
+4. **Business Layer (Services):** Executes core workflows across `AuthService`, `BankService`, `AuditService`, `FraudDetectionService`, and `ExportService` (integrated with **OpenPDF**).
+5. **Data Access Layer (DAOs):** Communicates with **SQL Server (`BankDB`)** through `DBConnection (JDBC)`.
+
+---
+
+## 🛠️ Tech Stack
+
+* **Core Language:** Java
+* **Interfaces:** RESTful Web Services & Console CLI
+* **Security:** Custom Token Authentication (`TokenAuthFilter`) & Password Hashing
+* **Database:** Microsoft SQL Server (`BankDB`) via JDBC
+* **PDF Reporting:** OpenPDF
+* **Modeling & Design:** UML (Use Case, Class, ERD, and Component Architecture Diagrams)
