@@ -1,68 +1,132 @@
 ## 2. Literature Review
 
-# Banking Transaction System & Software Testing Project
+<div align="center">
 
-A comprehensive software engineering project combining a secure **Banking Transaction System** built with **Java & Spring Boot** alongside automated **UI Testing** (Selenium) and **API Testing** (Postman) suites.
+# 🏦 Banking Transaction System & Software Testing Suite
+
+**Enterprise-Grade Banking Backend Architecture paired with Automated UI & API Quality Assurance**
+
+![Java](https://img.shields.io/badge/Java-SE%2021-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-WebDriver-43B02A?style=for-the-badge&logo=selenium&logoColor=white)
+![TestNG](https://img.shields.io/badge/TestNG-Framework-FF6C37?style=for-the-badge&logo=testinglibrary&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-API%20Testing-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+
+</div>
 
 ---
 
 ## 📋 Table of Contents
-- [Overview](#overview)
-- [Core Banking Features & Security](#core-banking-features--security)
-- [Software Testing Suites](#software-testing-suites)
-  - [UI Automation Testing (Selenium)](#1-ui-automation-testing-selenium)
-  - [API Testing (Postman)](#2-api-testing-postman)
-- [Tech Stack](#tech-stack)
-- [References](#references)
+
+- [📖 Project Overview](#-project-overview)
+- [🏛️ Banking System Architecture & Priorities](#️-banking-system-architecture--priorities)
+- [🔐 Security Engineering & Controls](#-security-engineering--controls)
+- [⚙️ Technology Stack](#️-technology-stack)
+- [🧪 Software Quality Assurance & Testing Suites](#-software-quality-assurance--testing-suites)
+  - [1. UI Automation Testing (Selenium & TestNG)](#1-ui-automation-testing-selenium--testng)
+  - [2. API Functional & Negative Testing (Postman)](#2-api-functional--negative-testing-postman)
+- [📊 Summary Matrix](#-summary-matrix)
 
 ---
 
-## 📖 Overview
-Modern banking systems require high accuracy, strict security, and reliable transaction processing. This project focuses on building a structured banking backend using object-oriented principles while ensuring software quality through multi-layered testing strategies covering both User Interfaces and RESTful APIs[cite: 1, 2, 3].
+## 📖 Project Overview
+
+Modern financial platforms have transitioned from traditional branch-based operations to digital ecosystems where customers manage their finances seamlessly online. While simplified banking applications focus on essential daily operations rather than sprawling commercial suites, they still demand uncompromising **transaction accuracy**, **data integrity**, and **system security**.
+
+This repository encapsulates both the architectural blueprint of a **Banking Transaction System** built with **Java & Spring Boot** and a dual-layered **Software Testing Suite** verifying end-to-end user interfaces and RESTful APIs:
+
+- **Core Banking Operations:** Account management, real-time balance inquiries, deposits, withdrawals, fund transfers, and auditable transaction histories.
+- **Digital Financial Inclusion Context:** Aligned with modern digital transformation goals (such as expanding digital payments, electronic identification, data protection, and open banking standards).
 
 ---
 
-## 🏦 Core Banking Features & Security
+## 🏛️ Banking System Architecture & Priorities
 
-### Core Functionalities
-- **Account Management:** Creation and management of customer accounts[cite: 1].
-- **Transaction Processing:** Accurate handling of deposits, withdrawals, and fund transfers[cite: 1].
-- **Balance & History:** Real-time balance inquiries and consistent transaction records[cite: 1].
+Every transaction pipeline in the system is engineered around five non-negotiable operational pillars:
 
-### Security Mechanisms
-To safeguard sensitive financial data and prevent unauthorized access, the system incorporates essential security controls:
-- **Password Encryption:** Passwords are never stored in plain text; secure hashing algorithms with unique salts are enforced[cite: 2].
-- **Account Lockout Policy:** Temporary account restriction after a predefined number of consecutive failed login attempts to mitigate brute-force attacks[cite: 2].
-- **Transaction Auditing & Logging:** Comprehensive audit logs recording successful/failed logins, deposits, withdrawals, and transfers for accountability and incident investigation[cite: 2].
-- **Access Control:** Role and user-based authorization ensuring users only access permitted accounts and operations[cite: 2].
+| Priority Pillar | Engineering Objective |
+| :--- | :--- |
+| **🎯 Accurate Processing** | Guaranteed precision during deposit, withdrawal, and fund transfer execution. |
+| **⚖️ Reliable Balance Management** | Consistent state synchronization and real-time account balance updates. |
+| **🛡️ Secure Customer Access** | Strict protection of sensitive customer profiles and financial records. |
+| **📜 Consistent Transaction Records** | Immutable, chronological logging of all financial activities. |
+| **💬 Clear Result Communication** | Transparent status feedback and confirmation for every user operation. |
 
 ---
 
-## 🧪 Software Testing Suites
+## 🔐 Security Engineering & Controls
 
-### 1. UI Automation Testing (Selenium)
-Automated end-to-end functional testing implemented for the **DemoBlaze** e-commerce platform using **Java**, **Selenium WebDriver**, and **TestNG**[cite: 3, 4].
-- **Design Pattern:** Built using the **Page Object Model (POM)** to separate page elements/actions from test logic for better maintainability[cite: 4].
-- **Test Execution:** Managed via TestNG annotations and XML test suites[cite: 4].
-- **Reporting:** Integrated with **Extent Reports** to generate detailed HTML execution reports with logs and failure screenshots[cite: 4].
-- **Test Coverage:** User authentication, product browsing, shopping cart operations, and checkout flows[cite: 4].
+Because banking applications handle sensitive customer credentials and financial assets, defense-in-depth mechanisms are enforced to uphold **Confidentiality, Integrity, and Accountability**:
 
-### 2. API Testing (Postman)
-Comprehensive REST API validation conducted on the **Trello API**, comprising **59 API requests** covering both positive and negative test scenarios[cite: 4, 5].
-- **Automated Assertions:** JavaScript test scripts validating HTTP status codes, response payloads, and expected behaviors[cite: 4].
-- **Test Organization:** Utilizes environment/collection variables and the Postman Collection Runner[cite: 4].
-- **Test Coverage:**
-  1. **Board Management:** Creating, retrieving, updating, deleting boards, and handling invalid requests[cite: 5].
-  2. **List Management:** Creating, retrieving, updating, archiving lists, and testing negative inputs[cite: 5].
-  3. **Card Management:** Creating, retrieving, updating, moving cards between lists, deleting cards, and validating error handling[cite: 5].
+- **🔑 Password Encryption & Salting**
+  - User credentials are **never** stored in plain text.
+  - Enforces cryptographic password hashing algorithms combined with unique per-user salts to neutralize credential-stuffing and rainbow-table attacks.
+- **🚫 Account Lockout Policy**
+  - Automatically restricts or temporarily locks accounts after a predefined threshold of consecutive failed login attempts, mitigating brute-force intrusion attempts.
+- **🕵️ Transaction Auditing & Logging**
+  - Captures detailed audit trails across all critical events—including successful/failed authentication attempts, deposits, withdrawals, and transfers—enabling anomaly detection and forensic incident investigation.
+- **🛂 Granular Access Control**
+  - Enforces strict authorization boundaries ensuring authenticated users can only inspect and operate on accounts explicitly permitted to them.
 
 ---
 
-## 🛠️ Tech Stack
-- **Backend Development:** Java (SE 21), Spring Boot[cite: 2, 3, 6]
-- **UI Automation:** Selenium WebDriver, TestNG, Extent Reports[cite: 3, 4]
-- **API Testing:** Postman, JavaScript (Test Scripts)[cite: 4]
+## ⚙️ Technology Stack
 
+| Layer / Domain | Technology | Architectural Role |
+| :--- | :--- | :--- |
+| **Core Language** | **Java (SE 21)** | Provides strong typing, extensive standard libraries, JVM cross-platform portability, and core OOP principles (**Encapsulation, Inheritance, Abstraction, Polymorphism**) to model banking entities cleanly. |
+| **Backend Framework** | **Spring Boot** | Accelerates RESTful API and backend service development via auto-configuration, starter dependency management, embedded web servers, and modular database integration. |
+| **UI Automation** | **Selenium WebDriver + TestNG** | Automates real browser interactions in Java using structured test suites and lifecycle annotations. |
+| **Test Reporting** | **Extent Reports** | Generates interactive HTML execution dashboards featuring step logs, pass/fail metrics, and failure screenshots. |
+| **API Testing** | **Postman + JavaScript** | Executes automated REST API test collections with dynamic variables and JavaScript response assertions. |
+
+---
+
+## 🧪 Software Quality Assurance & Testing Suites
+
+In financial systems, a single defect can corrupt account balances or transaction ledgers. Quality assurance is enforced across both the **User Interface (UI)** and **Application Programming Interface (API)** layers.
+
+### 1. UI Automation Testing (Selenium & TestNG)
+
+End-to-end browser automation was engineered and validated against the **DemoBlaze** e-commerce platform using **Java**, **Selenium WebDriver**, and **TestNG**.
+
+- **Design Pattern — Page Object Model (POM):** Decouples web element locators and page actions from test scripts, maximizing code reusability and simplifying maintenance.
+- **Execution Architecture:** Organized via **TestNG annotations** and orchestrated through a centralized **TestNG XML Suite** to run multi-class regression runs seamlessly.
+- **Rich Diagnostics:** Integrated **Extent Reports** to produce detailed HTML reports containing execution logs, test statuses, and automatic screenshots upon test failure.
+- **Automated Test Coverage:**
+  - ✅ User Authentication (Registration & Login flows)
+  - ✅ Product Catalog Browsing & Navigation
+  - ✅ Shopping Cart Operations (Add / Remove items)
+  - ✅ End-to-End Checkout Workflows
+
+### 2. API Functional & Negative Testing (Postman)
+
+Comprehensive API verification was executed against the **Trello REST API**, comprising **59 distinct API requests** covering both **positive** (happy-path) and **negative** (error-handling) scenarios.
+
+- **Automated Assertions:** Custom **JavaScript test scripts** validate HTTP status codes, JSON response structures, headers, and business logic rules.
+- **Scalable Execution:** Leverages **Environment & Collection Variables** alongside the **Postman Collection Runner** for automated batch execution across `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` endpoints.
+- **Functional Test Breakdown (59 Requests):**
+
+| Module | Covered Operations & Validation Scope |
+| :--- | :--- |
+| **1. Board Management** | Creating boards, retrieving board metadata, updating board properties, deleting boards, and validating unauthorized/invalid request payloads. |
+| **2. List Management** | Creating lists within boards, querying list details, updating list attributes, archiving/managing lists, and testing malformed inputs. |
+| **3. Card Management** | Creating cards inside lists, retrieving card data, updating card details, moving cards across lists, deleting cards, and verifying negative edge cases. |
+
+---
+
+## 📊 Summary Matrix
+
+```text
++-----------------------------------------------------------------------------------+
+|                        END-TO-END ENGINEERING & QA ECOSYSTEM                      |
++-----------------------------------+-----------------------------------------------+
+|  BACKEND DEVELOPMENT              |  QUALITY ASSURANCE & TEST AUTOMATION          |
+|  • Java SE 21 (OOP & JVM)         |  • Selenium WebDriver + Java + TestNG (POM)   |
+|  • Spring Boot REST APIs          |  • Extent Reports (HTML Logs & Screenshots)   |
+|  • Salted Hashing & Lockout       |  • Postman (59 Trello API Requests + JS Tests)|
+|  • Audit Logs & Access Control    |  • Positive & Negative Scenario Coverage      |
++-----------------------------------+-----------------------------------------------+
 ---
 
 ### References
