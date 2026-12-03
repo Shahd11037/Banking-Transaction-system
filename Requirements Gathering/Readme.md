@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🏦 Breakpoint Bank & Software Testing Suite
+# SRS
+
+## 🏦 Breakpoint Bank — Software Requirements Specification & System Overview
 
 **Enterprise-Grade Standalone Banking Backend Architecture paired with Console CLI, REST API, Web UI & Automated QA**
 
@@ -40,6 +42,8 @@ The system exposes **three distinct interfaces** over the exact same business lo
 2. **RESTful API** documented via Swagger UI (`/swagger-ui.html`)
 3. **Responsive Web Dashboard** built with Bootstrap and Chart.js
 
+* **SRS Document Reference:** [Requirements Gathering.pdf](./Requirements%20Gathering.pdf)
+
 ---
 
 ## 🏛️ System Architecture & Design Patterns
@@ -51,10 +55,7 @@ The application enforces strict separation of concerns using **Raw JDBC** (no JP
 * **Strategy Pattern:** Dynamically calculates and applies monthly interest (`3%` default annual rate for Savings) and overdraft/withdrawal fees (Checking accounts beyond 5 free monthly withdrawals).
 * **Concurrency & Deadlock Prevention:** Uses per-account locks acquired in ascending order of account numbers combined with database row locks (`FOR UPDATE`) and `BigDecimal` (`scale 2`, `RoundingMode.HALF_UP`) arithmetic.
 
-<div align="center">
-  <img src="./Architecture%20Diagram%201.drawio.png" alt="Breakpoint Bank Architecture Diagram" width="85%" />
-  <p><em>Figure 1: Layered System Architecture (Security, Controllers, Shared Core Services, DAOs & SQL Server)</em></p>
-</div>
+* 🔗 **Architecture Diagram Link:** [Architecture Diagram 1.drawio.png](./Architecture%20Diagram%201.drawio.png)
 
 ---
 
@@ -66,10 +67,7 @@ The application enforces strict separation of concerns using **Raw JDBC** (no JP
 | **Customer** | Low | Open own Savings/Checking accounts, deposit, withdraw, transfer (up to `5000` daily limit), view statistics, filter history, and export statements (CSV, TXT, PDF). |
 | **Admin** | Medium | Perform all customer operations on any account, open accounts on behalf of customers (`ownerUsername`), inspect the `audit_log`, unlock locked accounts, and trigger monthly interest/fees. |
 
-<div align="center">
-  <img src="./Use%20Case%20Diagram.png" alt="Breakpoint Bank Use Case Diagram" width="85%" />
-  <p><em>Figure 2: System Use Case Diagram for Guest, Customer, and Admin Roles</em></p>
-</div>
+* 🔗 **Use Case Diagram Link:** [Use Case Diagram.png](./Use%20Case%20Diagram.png)
 
 ---
 
@@ -77,10 +75,7 @@ The application enforces strict separation of concerns using **Raw JDBC** (no JP
 
 Every balance-changing operation follows a strict multi-step pipeline: input validation, ordered lock acquisition, JDBC transaction management (`setAutoCommit(false)`), row-level locking, atomic debit/credit execution, fraud evaluation, and guaranteed resource cleanup.
 
-<div align="center">
-  <img src="./Sequece%20Diagram.drawio.png" alt="Transfer Money Sequence Diagram" width="85%" />
-  <p><em>Figure 3: Atomic Money Transfer Execution & Fraud Detection Sequence</em></p>
-</div>
+* 🔗 **Sequence Diagram Link:** [Sequece Diagram.drawio.png](./Sequece%20Diagram.drawio.png)
 
 ---
 
@@ -94,10 +89,7 @@ Data is persisted in **Microsoft SQL Server 2022** (`BankDB`) initialized via `s
 * **`transactions`**: Records every financial movement (`id`, `account_number`, `type`, `amount`, `target_account`, `date`) indexed on `(account_number, date)`.
 * **`audit_log`**: Logs all sensitive actions alongside fraud detection flags (`NORMAL` / `SUSPICIOUS`).
 
-<div align="center">
-  <img src="./ERD.png" alt="Breakpoint Bank Entity Relationship Diagram" width="80%" />
-  <p><em>Figure 4: Entity-Relationship Diagram (ERD)</em></p>
-</div>
+* 🔗 **Entity-Relationship Diagram (ERD) Link:** [ERD.png](./ERD.png)
 
 ---
 
