@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏦 Banking Transaction System - Literature Review 
+# 🏦 Breakpoint Bank - Literature Review 
 
 **Enterprise-Grade Banking Backend Architecture paired with Automated UI & API Quality Assurance**
 
