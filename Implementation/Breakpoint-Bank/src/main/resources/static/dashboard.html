@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakpoint Bank - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body class="app-dashboard">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary-navy app-navbar shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold app-brand" href="/dashboard.html">
+            <img class="brand-logo app-brand-logo" src="/images/breakpoint-logo.jpg" alt="">
+            <span>Breakpoint <strong>Bank</strong></span>
+        </a>
+        <div class="d-flex align-items-center gap-3 nav-account-actions">
+            <span id="user-badge" class="badge user-badge px-3 py-2"></span>
+            <button id="logout-btn" class="btn btn-outline-light btn-sm logout-btn"><span aria-hidden="true">&#8599;</span> Logout</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4 dashboard-main">
+    <div id="error-msg" class="alert alert-danger d-none" role="alert"></div>
+    <div id="success-msg" class="alert alert-success d-none" role="alert"></div>
+
+    <section class="dashboard-welcome mb-4" aria-labelledby="dashboard-heading">
+        <div class="dashboard-welcome-copy">
+            <span class="eyebrow">YOUR BREAKPOINT BANK OVERVIEW</span>
+            <h1 id="dashboard-heading">Your finances, <span>in focus.</span></h1>
+            <p>A clearer view of your money, all in one place.</p>
+        </div>
+        <div class="welcome-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- Account Selector & Balance Summary -->
+    <div class="row g-3 mb-4 overview-grid">
+        <div class="col-lg-5">
+            <div class="card balance-card h-100">
+                <div class="card-body balance-card-body">
+                    <div class="balance-card-top">
+                        <span class="eyebrow">ACCOUNT OVERVIEW</span>
+                        <span class="balance-status"><span></span> ACTIVE</span>
+                    </div>
+                    <label for="account-select" class="form-label balance-select-label">Active Account</label>
+                    <select id="account-select" class="form-select mb-4"></select>
+                    <div class="balance-summary">
+                        <div>
+                            <div class="balance-caption">Available Balance</div>
+                            <div class="balance-value">$<span id="balance">0.00</span></div>
+                        </div>
+                        <div class="balance-actions">
+                            <span id="account-type" class="badge account-type-badge mb-3">-</span>
+                            <button id="download-pdf-btn" class="btn btn-outline-primary btn-sm pdf-button"><span aria-hidden="true">&#8595;</span> Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card stats-card h-100">
+                <div class="card-body">
+                    <div class="stat-item stat-deposit">
+                        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5m0 0L6.5 10.5M12 5l5.5 5.5"/></svg></div>
+                        <div class="stat-label">Total Deposits</div>
+                        <div class="stat-value">$<span id="stat-deposits">0.00</span></div>
+                        <div class="stat-note">Across this account</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item stat-withdrawal">
+                        <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14m0 0l5.5-5.5M12 19l-5.5-5.5"/></svg></div>
+                        <div class="stat-label">Total Withdrawals</div>
+                        <div class="stat-value">$<span id="stat-withdrawals">0.00</span></div>
+                        <div class="stat-note">Across this account</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card create-account-card h-100">
+                <div class="card-body">
+                    <div class="section-card-heading">
+                        <span class="section-icon account-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18M5 9v9m4-9v9m6-9v9m4-9v9M3 21h18M12 3 3 7h18l-9-4Z"/></svg></span>
+                        <div><h2>Open New Account</h2><p>Choose an account to get started.</p></div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label for="new-account-type" class="form-label compact-label">Account Type</label>
+                            <select id="new-account-type" class="form-select form-select-sm">
+                                <option value="SAVINGS">SAVINGS</option>
+                                <option value="CHECKING">CHECKING</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label for="new-account-initial" class="form-label compact-label">Initial Balance</label>
+                            <input type="number" step="0.01" min="0" id="new-account-initial" class="form-control form-control-sm" placeholder="Initial ($)" value="0.00">
+                        </div>
+                        <div id="admin-customer-fields" class="col-12 d-none">
+                            <div class="row g-2">
+                                <div class="col-12">
+                                    <label for="owner-username" class="form-label compact-label">Owner Username</label>
+                                    <input type="text" id="owner-username" class="form-control form-control-sm" placeholder="Owner Username (existing customer)">
+                                </div>
+                                <div class="col-6">
+                                    <label for="new-customer-name" class="form-label compact-label">Customer Name</label>
+                                    <input type="text" id="new-customer-name" class="form-control form-control-sm" placeholder="Customer Name (if new)">
+                                </div>
+                                <div class="col-6">
+                                    <label for="new-customer-phone" class="form-label compact-label">Customer Phone</label>
+                                    <input type="text" id="new-customer-phone" class="form-control form-control-sm" placeholder="Customer Phone (if new)">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button id="create-account-btn" class="btn btn-primary btn-sm w-100 dashboard-action-btn">Create Account <span aria-hidden="true">&#8594;</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Operations: Deposit, Withdraw, Transfer -->
+    <div class="row g-3 mb-4 operations-grid">
+        <div class="col-md-4">
+            <div class="card operation-card operation-deposit h-100">
+                <div class="card-body">
+                    <div class="operation-heading">
+                        <span class="operation-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5m0 0L6.5 10.5M12 5l5.5 5.5"/></svg></span>
+                        <div><h2>Deposit Funds</h2><p>Add funds to your account.</p></div>
+                    </div>
+                    <div class="mb-3 operation-field">
+                        <label for="deposit-amount" class="form-label">Amount</label>
+                        <input type="number" step="0.01" min="0.01" id="deposit-amount" class="form-control" placeholder="Amount ($)">
+                    </div>
+                    <button id="deposit-btn" class="btn btn-success w-100 operation-button">Deposit <span aria-hidden="true">&#8594;</span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card operation-card operation-withdraw h-100">
+                <div class="card-body">
+                    <div class="operation-heading">
+                        <span class="operation-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14m0 0l5.5-5.5M12 19l-5.5-5.5"/></svg></span>
+                        <div><h2>Withdraw Funds</h2><p>Move funds from your account.</p></div>
+                    </div>
+                    <div class="mb-3 operation-field">
+                        <label for="withdraw-amount" class="form-label">Amount</label>
+                        <input type="number" step="0.01" min="0.01" id="withdraw-amount" class="form-control" placeholder="Amount ($)">
+                    </div>
+                    <button id="withdraw-btn" class="btn btn-warning w-100 operation-button">Withdraw <span aria-hidden="true">&#8594;</span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card operation-card operation-transfer h-100">
+                <div class="card-body">
+                    <div class="operation-heading">
+                        <span class="operation-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4 4m-4-4 4-4"/></svg></span>
+                        <div><h2>Transfer Funds</h2><p>Send money to another account.</p></div>
+                    </div>
+                    <div class="mb-3 operation-field">
+                        <label for="transfer-to" class="form-label">Target Account Number</label>
+                        <input type="text" id="transfer-to" class="form-control" placeholder="Target Account Number">
+                    </div>
+                    <div class="mb-3 operation-field">
+                        <label for="transfer-amount" class="form-label">Amount</label>
+                        <input type="number" step="0.01" min="0.01" id="transfer-amount" class="form-control" placeholder="Amount ($)">
+                    </div>
+                    <button id="transfer-btn" class="btn btn-primary w-100 operation-button">Transfer <span aria-hidden="true">&#8594;</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart + Transaction History -->
+    <div class="row g-3 mb-4 analytics-grid">
+        <div class="col-lg-5">
+            <div class="card dashboard-panel h-100">
+                <div class="card-body">
+                    <div class="panel-heading">
+                        <div><span class="eyebrow">ACCOUNT ACTIVITY</span><h2>Cash Flow</h2><p>Last 6 months</p></div>
+                        <span class="panel-heading-mark" aria-hidden="true">&#8599;</span>
+                    </div>
+                    <canvas id="monthly-chart" height="220"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card dashboard-panel history-panel h-100">
+                <div class="card-body">
+                    <div class="history-heading">
+                        <div class="panel-heading history-title">
+                            <div><span class="eyebrow">YOUR ACTIVITY</span><h2>Transaction History</h2><p>Review and filter your transactions.</p></div>
+                        </div>
+                        <div class="history-filters">
+                            <label for="filter-type" class="visually-hidden">Transaction type</label>
+                            <select id="filter-type" class="form-select form-select-sm" aria-label="Filter by transaction type">
+                                <option value="">All Types</option>
+                                <option value="DEPOSIT">DEPOSIT</option>
+                                <option value="WITHDRAW">WITHDRAW</option>
+                                <option value="TRANSFER">TRANSFER</option>
+                            </select>
+                            <label for="filter-from" class="visually-hidden">From date</label>
+                            <input type="date" id="filter-from" class="form-control form-control-sm" aria-label="Filter from date">
+                            <label for="filter-to" class="visually-hidden">To date</label>
+                            <input type="date" id="filter-to" class="form-control form-control-sm" aria-label="Filter to date">
+                            <button id="filter-btn" class="btn btn-outline-secondary btn-sm filter-button">Filter</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="history-table" class="table table-sm table-hover align-middle mb-0 dashboard-table">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Target</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody id="history-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="card admin-panel d-none">
+        <div class="card-body">
+            <div class="admin-heading">
+                <div class="section-card-heading">
+                    <span class="section-icon admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                    <div><span class="eyebrow">SECURE OPERATIONS</span><h2>Administrator Controls</h2><p>Manage access and banking operations.</p></div>
+                </div>
+                <div class="admin-actions">
+                    <div class="admin-unlock-control">
+                        <label for="unlock-username" class="visually-hidden">Username to unlock</label>
+                        <input type="text" id="unlock-username" class="form-control form-control-sm" placeholder="Username to unlock" aria-label="Username to unlock">
+                        <button id="unlock-btn" class="btn btn-outline-primary btn-sm">Unlock User</button>
+                    </div>
+                    <button id="apply-interest-btn" class="btn btn-dark btn-sm interest-button"><span aria-hidden="true">&#8635;</span> Apply Monthly Interest &amp; Fees</button>
+                </div>
+            </div>
+            <section class="claim-code-section mb-4" aria-labelledby="claim-code-heading">
+                <div class="claim-code-heading">
+                    <div><span class="eyebrow">CUSTOMER ONBOARDING</span><h3 id="claim-code-heading">Generate Claim Code</h3><p>Create a secure, one-time code for an existing account.</p></div>
+                    <span class="claim-code-mark" aria-hidden="true">&#9672;</span>
+                </div>
+                <div class="row g-2 align-items-end claim-code-form">
+                    <div class="col-md-8">
+                        <label for="claim-code-account-number" class="form-label">Account Number</label>
+                        <input type="text" id="claim-code-account-number" class="form-control" placeholder="Enter account number" autocomplete="off">
+                    </div>
+                    <div class="col-md-4">
+                        <button id="generate-claim-code-btn" class="btn btn-outline-primary w-100 claim-code-button">Generate Claim Code</button>
+                    </div>
+                </div>
+                <div id="claim-code-result" class="alert claim-code-result mt-3 mb-0 d-none" role="status" aria-live="polite">
+                    <div class="claim-code-value-row"><span class="claim-result-label">Claim Code</span><code id="claim-code-value" class="user-select-all fs-5"></code></div>
+                    <div class="claim-expiration-row"><span class="claim-result-label">Expires</span><span id="claim-code-expires-at"></span></div>
+                    <div class="claim-code-note">This code is valid for 7 days and can only be used once. Share it with the customer.</div>
+                </div>
+            </section>
+            <div class="table-responsive">
+                <table id="audit-table" class="table table-sm mb-0 dashboard-table admin-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Flag</th>
+                        <th>Account</th>
+                        <th>Details</th>
+                        <th>Timestamp</th>
+                    </tr>
+                    </thead>
+                    <tbody id="audit-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

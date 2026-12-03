@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakpoint Bank - Sign In</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-auth auth-page">
+<div class="container-fluid px-0 auth-shell">
+    <div class="row g-0 min-vh-100 auth-layout">
+        <aside class="col-lg-6 auth-brand-panel" aria-label="Breakpoint Bank introduction">
+            <div class="auth-brand-content">
+                <a class="auth-brand" href="/login.html" aria-label="Breakpoint Bank home">
+                    <img class="brand-logo auth-brand-logo" src="/images/breakpoint-logo.jpg" alt="">
+                    <span>Breakpoint <strong>Bank</strong></span>
+                </a>
+                <div class="auth-brand-copy">
+                    <span class="eyebrow"><span class="eyebrow-line"></span> Banking, thoughtfully reimagined</span>
+                    <h1>Clarity for your money.<br><span>Confidence for your future.</span></h1>
+                    <p>Everyday banking with a more considered perspective. Move through your finances with ease, security and control.</p>
+                </div>
+                <div class="auth-visual" aria-hidden="true">
+                    <div class="visual-orbit orbit-outer"></div>
+                    <div class="visual-orbit orbit-inner"></div>
+                    <div class="visual-glow"></div>
+                    <div class="visual-card">
+                        <div class="visual-card-top"><span class="visual-chip"></span><span class="visual-card-mark"></span></div>
+                        <div class="visual-card-lines"><i></i><i></i><i></i><i></i></div>
+                        <div class="visual-card-bottom"><span></span><span></span></div>
+                    </div>
+                    <div class="visual-spark spark-one"></div>
+                    <div class="visual-spark spark-two"></div>
+                    <div class="visual-spark spark-three"></div>
+                </div>
+                <div class="auth-brand-footer"><span class="footer-dot"></span> Secure banking, made personal</div>
+            </div>
+        </aside>
+
+        <main class="col-lg-6 auth-form-panel">
+            <div class="auth-form-wrap">
+                <a class="auth-brand auth-mobile-brand" href="/login.html" aria-label="Breakpoint Bank home">
+                    <img class="brand-logo auth-brand-logo" src="/images/breakpoint-logo.jpg" alt="">
+                    <span>Breakpoint <strong>Bank</strong></span>
+                </a>
+                <div class="auth-form-intro">
+                    <span class="eyebrow">YOUR FINANCIAL HOME</span>
+                    <h2>Welcome to a better<br class="d-none d-sm-block"> way to bank.</h2>
+                    <p>Sign in to pick up right where you left off.</p>
+                </div>
+
+                <div class="card auth-card">
+                    <div class="card-body">
+                        <div class="auth-card-heading">
+                            <span class="auth-card-icon" aria-hidden="true"><span></span></span>
+                            <div>
+                                <h3>Secure access</h3>
+                                <p>Enter your credentials to continue</p>
+                            </div>
+                        </div>
+
+                        <div id="error-msg" class="alert alert-danger d-none" role="alert"></div>
+                        <div id="success-msg" class="alert alert-success d-none" role="alert"></div>
+
+                        <form id="login-form" class="auth-form">
+                            <div class="mb-3">
+                                <label for="username" class="form-label fw-semibold">Username</label>
+                                <input type="text" class="form-control" id="username" placeholder="Enter username" autocomplete="username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label fw-semibold">Password</label>
+                                <input type="password" class="form-control" id="password" placeholder="Enter password" autocomplete="current-password" required>
+                            </div>
+                            <button type="submit" id="login-btn" class="btn btn-primary auth-primary-btn w-100 py-2 fw-semibold">
+                                <span>Sign In</span><span class="btn-arrow" aria-hidden="true">&#8594;</span>
+                            </button>
+                        </form>
+
+                        <div class="auth-divider"><span>New to Breakpoint Bank?</span></div>
+                        <button type="button" id="show-register-btn" class="btn btn-outline-secondary auth-switch-btn w-100">
+                            Create your account <span aria-hidden="true">&#8594;</span>
+                        </button>
+
+                        <form id="register-form" class="auth-form register-form mt-4 d-none">
+                            <div class="register-heading">
+                                <span class="eyebrow">A FRESH START</span>
+                                <h3>Create Your Account</h3>
+                                <p>Start your banking journey with Breakpoint Bank.</p>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-username" class="form-label fw-semibold">Username</label>
+                                <input type="text" class="form-control form-control-sm" id="reg-username" placeholder="Username" autocomplete="username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-password" class="form-label fw-semibold">Password</label>
+                                <input type="password" class="form-control form-control-sm" id="reg-password" placeholder="Password (min 6 chars)" minlength="6" autocomplete="new-password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-confirm-password" class="form-label fw-semibold">Confirm Password</label>
+                                <input type="password" class="form-control form-control-sm" id="reg-confirm-password" placeholder="Confirm Password" minlength="6" autocomplete="new-password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-name" class="form-label fw-semibold">Full Name</label>
+                                <input type="text" class="form-control form-control-sm" id="reg-name" placeholder="Full Name" autocomplete="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-phone" class="form-label fw-semibold">Phone Number</label>
+                                <input type="text" class="form-control form-control-sm" id="reg-phone" placeholder="Phone Number" autocomplete="tel" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-claim-code" class="form-label fw-semibold">Bank Account Claim Code <span class="optional-label">Optional</span></label>
+                                <input type="text" class="form-control form-control-sm" id="reg-claim-code" placeholder="Enter claim code" aria-describedby="claim-code-help">
+                                <div id="claim-code-help" class="form-text">Only if the bank already created an account for you.</div>
+                            </div>
+                            <button type="submit" id="register-btn" class="btn btn-success auth-primary-btn w-100">
+                                <span>Create Account</span><span class="btn-arrow" aria-hidden="true">&#8594;</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <p class="auth-legal-note">Your security is always our priority. <span>Protected by Breakpoint Bank security.</span></p>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>

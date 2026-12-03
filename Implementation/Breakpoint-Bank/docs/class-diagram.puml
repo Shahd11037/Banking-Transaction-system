@@ -1,0 +1,141 @@
+@startuml
+title Banking System - Core Domain & Service Class Diagram
+
+package "com.bank.model" {
+  enum AccountType {
+    SAVINGS
+    CHECKING
+  }
+
+  enum TransactionType {
+    DEPOSIT
+    WITHDRAW
+    TRANSFER
+  }
+
+  enum Role {
+    ADMIN
+    CUSTOMER
+  }
+
+  class Customer {
+    - id: int
+    - name: String
+    - phone: String
+  }
+
+  abstract class Account {
+    - accountNumber: String
+    - balance: BigDecimal
+    - owner: Customer
+    - createdAt: LocalDateTime
+    - adjustmentStrategy: FeeInterestStrategy
+    + {abstract} getType(): AccountType
+    + {abstract} applyMonthlyAdjustment(): BigDecimal
+    + getOverdraftLimit(): BigDecimal
+    + deposit(amount: BigDecimal): void
+    + withdraw(amount: BigDecimal): void
+  }
+
+  class SavingsAccount {
+    + getType(): AccountType
+    + applyMonthlyAdjustment(): BigDecimal
+  }
+
+  class CheckingAccount {
+    - overdraftLimit: BigDecimal
+    - monthlyWithdrawalCount: int
+    + getType(): AccountType
+    + getOverdraftLimit(): BigDecimal
+    + withdraw(amount: BigDecimal): void
+    + applyMonthlyAdjustment(): BigDecimal
+  }
+
+  class Transaction {
+    - id: int
+    - type: TransactionType
+    - amount: BigDecimal
+    - date: LocalDateTime
+    - accountNumber: String
+    - targetAccountNumber: String
+  }
+
+  class User {
+    - id: int
+    - username: String
+    - passwordHash: String
+    - role: Role
+    - failedAttempts: int
+    - locked: boolean
+    - customerId: Integer
+  }
+
+  Account <|-- SavingsAccount
+  Account <|-- CheckingAccount
+  Account "1" --> "1" Customer : owner
+  Account --> AccountType
+  Transaction --> TransactionType
+  User --> Role
+}
+
+package "com.bank.strategy" {
+  interface FeeInterestStrategy {
+    + calculateAdjustment(account: Account): BigDecimal
+  }
+  class SavingsInterestStrategy
+  class CheckingFeeStrategy
+
+  FeeInterestStrategy <|.. SavingsInterestStrategy
+  FeeInterestStrategy <|.. CheckingFeeStrategy
+  Account --> FeeInterestStrategy
+}
+
+package "com.bank.factory" {
+  class AccountFactory {
+    + {static} createAccount(type, accountNumber, owner, initialBalance): Account
+  }
+  AccountFactory ..> SavingsAccount : creates
+  AccountFactory ..> CheckingAccount : creates
+}
+
+package "com.bank.dao" {
+  class DBConnection {
+    - {static} instance: DBConnection
+    + {static} getInstance(): DBConnection
+    + getConnection(): Connection
+  }
+  class CustomerDAO
+  class AccountDAO
+  class TransactionDAO
+  class UserDAO
+  class AuditLogDAO
+}
+
+package "com.bank.service" {
+  class BankService {
+    - accountCache: HashMap<String, Account>
+    - transactionLog: ArrayList<Transaction>
+    - accountLocks: ConcurrentHashMap<String, ReentrantLock>
+    + createAccount(...)
+    + deposit(...)
+    + withdraw(...)
+    + transfer(...)
+    + getHistory(...)
+    + applyMonthlyInterestAndFees(...)
+  }
+  class AuthService
+  class AuditService
+  class FraudDetectionService
+  class ExportService
+
+  BankService --> DBConnection
+  BankService --> CustomerDAO
+  BankService --> AccountDAO
+  BankService --> TransactionDAO
+  BankService --> AuditService
+  BankService --> FraudDetectionService
+  AuthService --> UserDAO
+  ExportService --> BankService
+}
+
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+title Atomic Fund Transfer Sequence Diagram
+
+actor Client
+participant TokenAuthFilter
+participant TransactionController
+participant AuthService
+participant BankService
+participant AccountDAO
+participant TransactionDAO
+database SQLServer as "SQL Server (BankDB)"
+participant FraudDetectionService
+participant AuditService
+
+Client -> TokenAuthFilter : POST /api/transfer (Bearer token)
+TokenAuthFilter -> AuthService : validateSession(token)
+AuthService --> TokenAuthFilter : User
+TokenAuthFilter -> TransactionController : forward request
+
+TransactionController -> BankService : getAccount(fromAccount)
+TransactionController -> AuthService : verifyAccountOwnership(user, source)
+TransactionController -> BankService : transfer(from, to, amount, username)
+
+activate BankService
+BankService -> BankService : lock(firstKey), lock(secondKey) [consistent order]
+BankService -> SQLServer : getConnection(), setAutoCommit(false)
+
+BankService -> AccountDAO : findByAccountNumberForUpdate(conn, firstKey)
+AccountDAO -> SQLServer : SELECT ... WITH (UPDLOCK, ROWLOCK)
+BankService -> AccountDAO : findByAccountNumberForUpdate(conn, secondKey)
+AccountDAO -> SQLServer : SELECT ... WITH (UPDLOCK, ROWLOCK)
+
+BankService -> TransactionDAO : sumDailyOutflow(conn, from, today)
+BankService -> BankService : from.withdraw(amount), to.deposit(amount)
+
+BankService -> AccountDAO : updateBalance(conn, from, newFromBalance)
+BankService -> AccountDAO : updateBalance(conn, to, newToBalance)
+BankService -> TransactionDAO : insert(conn, debit TRANSFER)
+BankService -> TransactionDAO : insert(conn, credit DEPOSIT)
+
+alt All operations succeed
+  BankService -> SQLServer : commit()
+  BankService -> BankService : sync accountCache & transactionLog
+  BankService -> FraudDetectionService : evaluate(...)
+  BankService -> AuditService : log(NORMAL, TRANSFER)
+  BankService --> TransactionController : success
+  TransactionController --> Client : 200 OK AccountResponse
+else InsufficientFunds / DailyLimit / SQL failure
+  BankService -> SQLServer : rollback()
+  BankService -> AuditService : log(FAILED, TRANSFER_FAILED)
+  BankService --> TransactionController : BankException
+  TransactionController --> Client : 422 / 404 / 400 ErrorResponse
+end
+
+BankService -> BankService : restore autoCommit, unlock(secondKey), unlock(firstKey)
+deactivate BankService
+@enduml

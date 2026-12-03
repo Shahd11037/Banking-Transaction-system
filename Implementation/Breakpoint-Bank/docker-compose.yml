@@ -1,0 +1,64 @@
+﻿services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: bank-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    healthcheck:
+      test: >
+        /bin/bash -c "
+        if [ -x /opt/mssql-tools18/bin/sqlcmd ]; then
+          /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1';
+        else
+          /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1';
+        fi"
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: bank-db-init
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}"
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        if [ -x /opt/mssql-tools18/bin/sqlcmd ]; then
+          /opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "IF DB_ID('BankDB') IS NULL CREATE DATABASE BankDB;";
+        else
+          /opt/mssql-tools/bin/sqlcmd -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -Q "IF DB_ID('BankDB') IS NULL CREATE DATABASE BankDB;";
+        fi
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bank-app
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      DB_URL: "${DB_URL:?Set DB_URL}"
+      DB_USERNAME: "${DB_USERNAME:?Set DB_USERNAME}"
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD}"
+      ADMIN_SEED_KEY: "${ADMIN_SEED_KEY:-}"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./exports:/app/exports
+
+volumes:
+  mssql_data:
+
+

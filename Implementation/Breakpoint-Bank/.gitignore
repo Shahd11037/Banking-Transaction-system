@@ -1,0 +1,32 @@
+# Compiled output
+target/
+*.class
+
+# Environment & secrets
+.env
+*.env.local
+
+# Runtime exports
+exports/
+
+# Logs
+logs/
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# All environment files and secrets
+.env.*
+
+# Allow the safe environment template
+!.env.example
