@@ -129,8 +129,7 @@ Comprehensive API verification was executed against the **Trello REST API**, com
 |  • Audit Logs & Access Control    |  • Positive & Negative Scenario Coverage      |
 +-----------------------------------+-----------------------------------------------+
 ---
-
----
+```
 
 ## 📚 References
 
