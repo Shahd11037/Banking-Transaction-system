@@ -1,7 +1,6 @@
 <div align="center">
 
-#  Analysis & Design
-## 🏦 Breakpoint Bank — Bank Transaction System
+# 🏦 Breakpoint Bank — System Analysis & Design
 
 [![Java](https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
 [![SQL Server](https://img.shields.io/badge/Database-SQL%20Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/sql-server)
