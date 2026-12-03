@@ -1,8 +1,6 @@
 <div align="center">
 
-  ## Literature Review
-
-## 🏦 Banking Transaction System & Software Testing Suite
+# 🏦 Banking Transaction System & Software Testing Suite -Literature Review
 
 **Enterprise-Grade Banking Backend Architecture paired with Automated UI & API Quality Assurance**
 
