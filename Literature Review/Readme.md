@@ -129,13 +129,15 @@ Comprehensive API verification was executed against the **Trello REST API**, com
 +-----------------------------------+-----------------------------------------------+
 ---
 
-### References
 
-- **[1]** World Bank. (2021). *Egypt Digital Economy Country Assessment*. World Bank Group. <https://thedocs.worldbank.org/en/doc/b7a35868206ace761909f9bd2daa1f91-0200022021/original/Digital-Economy-Country-Assessment-May-26-Final.pdf>
-- **[2]** Oracle. *The Java Language Specification, Java SE 21 Edition*. <https://docs.oracle.com/javase/specs/jls/se21/html/>
-- **[3]** Spring. *Spring Boot Reference Documentation*. <https://docs.spring.io/spring-boot/reference/>
-- **[4]** Selenium Project. *Selenium WebDriver Documentation*. <https://www.selenium.dev/documentation/webdriver/>
-- **[5]** Postman. *Write Scripts to Test API Response Data*. <https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/>
-- **[6]** Kanaker, H. (2023). Online Banking User Authentication Methods: A Systematic Literature Review. *IEEE Access*. <https://doi.org/10.1109/ACCESS.2023.3346045>
-- **[7]** Federal Financial Institutions Examination Council (FFIEC). (2021). *Authentication and Access to Financial Institution Services and Systems*. Official guidance.
-- **[8]** Secure Online Banking Authentication System Using Time Bound Password. (2024). *2024 IEEE International Conference on Computing, Power and Communication Technologies*. <https://doi.org/10.1109/IC2PCT60090.2024.10486295>
+## 📚 References
+
+1. **World Bank (2021).** *Egypt Digital Economy Country Assessment*. World Bank Group. [View PDF](https://thedocs.worldbank.org/en/doc/b7a35868206ace761909f9bd2daa1f91-0200022021/original/Digital-Economy-Country-Assessment-May-26-Final.pdf)
+2. **Oracle.** *The Java Language Specification, Java SE 21 Edition*. [Documentation](https://docs.oracle.com/javase/specs/jls/se21/html/)
+3. **Spring.** *Spring Boot Reference Documentation*. [Documentation](https://docs.spring.io/spring-boot/reference/)
+4. **Selenium Project.** *Selenium WebDriver Documentation*. [Documentation](https://www.selenium.dev/documentation/webdriver/)
+5. **Postman.** *Write Scripts to Test API Response Data*. [Documentation](https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/)
+6. **Kanaker, H. (2023).** *Online Banking User Authentication Methods: A Systematic Literature Review*. IEEE Access. [DOI Link](https://doi.org/10.1109/ACCESS.2023.3346045)
+7. **Federal Financial Institutions Examination Council (FFIEC) (2021).** *Authentication and Access to Financial Institution Services and Systems*. Official guidance.
+8. **IEEE (2024).** *Secure Online Banking Authentication System Using Time Bound Password*. 2024 IEEE International Conference on Computing, Power and Communication Technologies. [DOI Link](https://doi.org/10.1109/IC2PCT60090.2024.10486295)
+```[cite: 6]
