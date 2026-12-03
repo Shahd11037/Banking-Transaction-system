@@ -1,7 +1,5 @@
 <div align="center">
-
-# SRS
-
+  
 ## 🏦 Breakpoint Bank — Software Requirements Specification & System Overview
 
 **Enterprise-Grade Standalone Banking Backend Architecture paired with Console CLI, REST API, Web UI & Automated QA**
