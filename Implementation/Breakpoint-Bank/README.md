@@ -1,7 +1,11 @@
-# Nexus-Bank
+<div align="center">
+
+# 🏦 Breakpoint Bank — Implementation
 # Banking System (Java 17 + SQL Server JDBC + Spring Boot 3)
 
 A production-quality Banking System featuring a shared plain-Java domain/service/DAO core, raw JDBC persistence on Microsoft SQL Server, an interactive Console CLI, a REST API with Swagger UI, a Bootstrap + Chart.js web dashboard, automated unit/integration/MockMvc/Selenium tests, and Docker support.
+
+</div>
 
 ---
 
