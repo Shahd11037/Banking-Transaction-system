@@ -7,6 +7,13 @@ A production-quality Banking System featuring a shared plain-Java domain/service
 
 </div>
 
+## 🚀 Live Demo
+
+The application is deployed on Railway:
+
+👉 [Breakpoint Bank - Sign In](https://break-point-bank-production.up.railway.app/)
+
+> **Note:** If your browser shows a "Dangerous site" warning, it is a false positive caused by the shared `up.railway.app` domain. You can safely continue.
 ---
 
 ## Features
