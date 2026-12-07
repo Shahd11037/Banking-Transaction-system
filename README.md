@@ -601,9 +601,9 @@ This project was developed for educational purposes as part of the **DEPI** prog
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Screenshot%202026-12-07%20150210.png" alt="DEPI" height="60">
+<img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Screenshot%202026-12-07%20150210.png" alt="DEPI" height="80">
 &nbsp;&nbsp;&nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Breakpoint%20logo%20v8.png" alt="Breakpoint" height="60">
+<img src="Final Presentation & Infographic/Breakpoint  logo v8.png" alt="Breakpoint" height="80">
 
 ⭐ If you found this project useful, consider giving it a star!
 
