@@ -1,0 +1,2029 @@
+{
+  "info": {
+    "_postman_id": "59717cfb-3213-48ac-84c6-8123727379d7",
+    "name": "Trello API Testing - FinalDepi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "44793585",
+    "_collection_link": "https://go.postman.co/collection/44793585-59717cfb-3213-48ac-84c6-8123727379d7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Board Management",
+      "item": [
+        {
+          "name": "create_board_valid_name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.environment.set(\"boardID\", response[\"id\"] );",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Board Created Successfully\", function () {",
+                  "    pm.expect(response[\"name\"]).to.eql(\"QA Automation Project - Project final\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/boards/?name=QA Automation Project - Project final&token={{token}}&key={{key}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "QA Automation Project - Project final"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create_board_empty_name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error message is invalid value for name\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[\"message\"]).to.eql(\"invalid value for name\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/boards/?name=&token={{token}}&key={{key}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": ""
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create_board_VeryLong_name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.environment.set(\"board_to_be_deleted\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/boards/?name=hey me and others work on this project its very good and teammates are nice aand we communicate properly and we hold meetings, instructor says we doing alright. but why are we delivering late. because they are very busy with collage stuff but I'm a fresh graduate and I mostly have testing related stuff to study I'm still looking for a job I keep searching. One job ghosted me and I dont know what to do about that should I text them or what. very confusing stuff&token={{token}}&key={{key}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "hey me and others work on this project its very good and teammates are nice aand we communicate properly and we hold meetings, instructor says we doing alright. but why are we delivering late. because they are very busy with collage stuff but I'm a fresh graduate and I mostly have testing related stuff to study I'm still looking for a job I keep searching. One job ghosted me and I dont know what to do about that should I text them or what. very confusing stuff"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/boards/{{board_to_be_deleted}}?key={{key}}&token={{token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                "{{board_to_be_deleted}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get_existing_board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "pm.test(\"Board name is correct\", function () {",
+                  "    pm.expect(response.name).to.eql(\"QA Automation Project - Project final\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/boards/{{boardID}}?key={{key}}&token={{token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                "{{boardID}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get_invalid_board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response body contains 'invalid id'\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"invalid id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/boards/123?key={{key}}&token={{token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                "123"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update_board_name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "pm.test(\"Board name is updated\", function () {",
+                  "    pm.expect(response.name).to.eql(\"QA Automation Project - Final Project\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/boards/{{boardID}}?key={{key}}&token={{token}}&name=QA Automation Project - Final Project",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                "{{boardID}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "QA Automation Project - Final Project"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update_board_Description",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "pm.test(\"Board description is updated\", function () {",
+                  "    pm.expect(response.desc).to.eql(\"The final project of DEPI before graduation\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/boards/{{boardID}}?key={{key}}&token={{token}}&desc=The final project of DEPI before graduation",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                "{{boardID}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "desc",
+                  "value": "The final project of DEPI before graduation"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update_inavild_board_id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response body contains 'invalid id'\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"invalid id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/boards/123?key={{key}}&token={{token}}&desc=The final project of DEPI before graduation",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                "123"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "desc",
+                  "value": "The final project of DEPI before graduation"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "List Management",
+      "item": [
+        {
+          "name": "create_list_valid_name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "pm.test(\"List created successfully\", function () {",
+                  "    pm.expect(response.name).to.eql(\"Closed List\");",
+                  "});",
+                  "pm.environment.set(\"closed_list_id\", response[\"id\"]);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/lists?name=Closed List&idBoard={{boardID}}&key={{key}}&token={{token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Closed List"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{boardID}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create_list_empty_name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error message is invalid value for name\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[\"message\"]).to.eql(\"invalid value for name\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/lists?name=&idBoard={{boardID}}&key={{key}}&token={{token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": ""
+                },
+                {
+                  "key": "idBoard",
+                  "value": "{{boardID}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create_list_invalid_board_id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response body contains 'invalid value for idBoard'\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"invalid value for idBoard\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/lists?name=Closed list&idBoard=123&key={{key}}&token={{token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Closed list"
+                },
+                {
+                  "key": "idBoard",
+                  "value": "123"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get_created_list",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "pm.test(\"correct list retrieved\", function () {",
+                  "    pm.expect(response.name).to.eql(\"Closed List\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.trello.com/1/lists/{{closed_list_id}}?key={{key}}&token={{token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "lists",
+                "{{closed_list_id}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get_lists_valid_board_id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/boards/{{boardID}}/lists?key={{key}}&token={{token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                "{{boardID}}",
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get_lists_invalid_board_id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response body contains 'invalid id'\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"invalid id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <access_token>",
+                "disabled": true
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.trello.com/1/boards/123/lists?key={{key}}&token={{token}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "trello",
+                "com"
+              ],
+              "path": [
+                "1",
+                "boards",
+                "123",
+                "lists"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Card Management",
+      "item": [
+        {
+          "name": "create",
+          "item": [
+            {
+              "name": "create_card_valid_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const response = pm.response.json();",
+                      "pm.test(\"Card created successfully\", function () {",
+                      "    pm.expect(response.name).to.eql(\"wraping up automation test\");",
+                      "});",
+                      "pm.environment.set(\"new_card\", response[\"id\"]);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards?idList={{closed_list_id}}&key={{key}}&token={{token}}&name=wraping up automation test",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "idList",
+                      "value": "{{closed_list_id}}"
+                    },
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "wraping up automation test"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create_card_valid_name_and_desc",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const response = pm.response.json();",
+                      "pm.test(\"Finishing API testing\", function () {",
+                      "    pm.expect(response.name).to.eql(\"Finishing API testing\");",
+                      "});",
+                      "pm.test(\"Description is correct\", function () {",
+                      "    pm.expect(response.desc).to.eql(\"hey there can you finish the API testing before deadline\");",
+                      "});    ",
+                      "pm.environment.set(\"card_with_dsc\", response[\"id\"]);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards?idList={{closed_list_id}}&key={{key}}&token={{token}}&name=Finishing API testing&desc=hey there can you finish the API testing before deadline",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "idList",
+                      "value": "{{closed_list_id}}"
+                    },
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Finishing API testing"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "hey there can you finish the API testing before deadline"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create_card_empty_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards?idList={{closed_list_id}}&key={{key}}&token={{token}}&name=",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "idList",
+                      "value": "{{closed_list_id}}"
+                    },
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create_card_withoutListID",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response body contains 'invalid value for idList'\", function () {",
+                      "    pm.expect(pm.response.text()).to.include(\"invalid value for idList\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards?idList=&key={{key}}&token={{token}}&name=rouy",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "idList",
+                      "value": ""
+                    },
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "rouy"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create_card_withInvalidListID",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response body contains 'invalid value for idList'\", function () {",
+                      "    pm.expect(pm.response.text()).to.include(\"invalid value for idList\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards?idList=123&key={{key}}&token={{token}}&name=adffa",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "idList",
+                      "value": "123"
+                    },
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "adffa"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "item": [
+            {
+              "name": "update_card_desc",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const response = pm.response.json();",
+                      "pm.test(\"Description is correct\", function () {",
+                      "    pm.expect(response.desc).to.eql(\"execute the test cases for the login page and report any bugs found in JIRA\");",
+                      "}); "
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/{{new_card}}?key={{key}}&token={{token}}&desc=execute the test cases for the login page and report any bugs found in JIRA",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "{{new_card}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "execute the test cases for the login page and report any bugs found in JIRA"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update_card_desc_invalid cardID",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "pm.test(\"Response body contains 'invalid id'\", function () {",
+                      "    pm.expect(pm.response.text()).to.include(\"invalid id\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/123?key={{key}}&token={{token}}&desc=execute the test cases for the login page and report any bugs found in JIRA",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "123"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "execute the test cases for the login page and report any bugs found in JIRA"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "set_due_date",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const response = pm.response.json();",
+                      "pm.test(\"Card due date is updated\", function () {",
+                      "    pm.expect(response.due).to.eql(\"2026-10-20T00:00:00.000Z\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/{{new_card}}?key={{key}}&token={{token}}&due=10/20/2026",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "{{new_card}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "due",
+                      "value": "10/20/2026"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "set_null_due_date Copy",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const response = pm.response.json();",
+                      "pm.test(\"Card due date is updated\", function () {",
+                      "    pm.expect(response.due).to.eql(null);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/{{card_with_dsc}}?key={{key}}&token={{token}}&due=",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "{{card_with_dsc}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "due",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "set_InvalidFormat_due_date",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "const response = pm.response.json();",
+                      "pm.test(\"Response body contains 'invalid date'\", function () {",
+                      "    pm.expect(response.message).to.include('invalid date');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/{{card_with_dsc}}?key={{key}}&token={{token}}&due=tommorow",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "{{card_with_dsc}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "due",
+                      "value": "tommorow"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "labels",
+          "item": [
+            {
+              "name": "create_label",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const response = pm.response.json();",
+                      "pm.test(\"Label created successfully\", function () {",
+                      "    pm.expect(response.name).to.eql(\"high\");",
+                      "});",
+                      "pm.environment.set(\"label_id\", response[\"id\"]);",
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/labels?name=high&color=red&idBoard={{boardID}}&key={{key}}&token={{token}}",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "labels"
+                  ],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "high"
+                    },
+                    {
+                      "key": "color",
+                      "value": "red"
+                    },
+                    {
+                      "key": "idBoard",
+                      "value": "{{boardID}}"
+                    },
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "add_label_to_card",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const response = pm.response.json();",
+                      "pm.test(\"Response should contain the correct label ID\", function () {",
+                      "    pm.expect(response).to.be.an('array');",
+                      "    pm.expect(response).to.include(pm.environment.get(\"label_id\"));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/{{card_with_dsc}}/idLabels?key={{key}}&token={{token}}&value={{label_id}}",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "{{card_with_dsc}}",
+                    "idLabels"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{label_id}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "verify_label_added",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "pm.test(\"card has right label\", function(){",
+                      "    const labelId = pm.environment.get(\"label_id\");",
+                      "    pm.expect(response.idLabels).to.be.an('array').that.includes(labelId);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/{{card_with_dsc}}?key={{key}}&token={{token}}",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "{{card_with_dsc}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "add_invalid_label_to_card",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "pm.test(\"Response body contains 'invalid value for value'\", function () {",
+                      "    pm.expect(pm.response.text()).to.include(\"invalid value for value\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/{{card_with_dsc}}/idLabels?key={{key}}&token={{token}}&value=123",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "{{card_with_dsc}}",
+                    "idLabels"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "value",
+                      "value": "123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Delete",
+          "item": [
+            {
+              "name": "create_a_to_be_deleted_card",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "pm.environment.set(\"card_to_be_archived\", pm.response.json().id);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards?idList={{closed_list_id}}&key={{key}}&token={{token}}&name=Temporary QA Task",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "idList",
+                      "value": "{{closed_list_id}}"
+                    },
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Temporary QA Task"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete_existing_card",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/{{card_to_be_archived}}?key={{key}}&token={{token}}",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "{{card_to_be_archived}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete card Copy",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});",
+                      "pm.test(\"Response body contains 'The requested resource was not found.'\", function () {",
+                      "    pm.expect(pm.response.text()).to.include('The requested resource was not found.');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <access_token>",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "https://api.trello.com/1/cards/{{card_to_be_archived}}?key={{key}}&token={{token}}",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "trello",
+                    "com"
+                  ],
+                  "path": [
+                    "1",
+                    "cards",
+                    "{{card_to_be_archived}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{key}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
