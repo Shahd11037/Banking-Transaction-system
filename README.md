@@ -7,12 +7,12 @@
     <td align="center" width="25%">
       <img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Screenshot%202026-12-07%20150210.png" alt="DEPI - Digital Egypt Pioneers Initiative" height="130">
     </td>
-    <td align="center" width="50%">
+    <td align="center" width="40%">
       <h1>🏦 Breakpoint Bank</h1>
       <h3>Banking Transaction System</h3>
       <sub>Console CLI · REST API · Web Dashboard</sub>
     </td>
-    <td align="center" width="50%">
+    <td align="center" width="35%">
       <img src="Final Presentation & Infographic/Breakpoint  logo v8.png" alt="Breakpoint - Split Pillar" height="130">
     </td>
   </tr>
