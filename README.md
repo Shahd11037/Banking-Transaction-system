@@ -13,7 +13,7 @@
       <sub>Console CLI · REST API · Web Dashboard</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Breakpoint%20logo%20v8.png" alt="Breakpoint - Split Pillar" height="130">
+      <img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Breakpoint%50logo%50v8.png" alt="Breakpoint - Split Pillar" height="130">
     </td>
   </tr>
 </table>
