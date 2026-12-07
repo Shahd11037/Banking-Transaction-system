@@ -147,4 +147,3 @@ This repository serves as the **complete project package**, tracing the full sof
 ## 🏛️ System Architecture
 
 Breakpoint Bank implements an **N-Tier Layered Architecture**. The core modules (`model`, `service`, `dao`) have **zero Spring dependencies**, allowing `BankService` to power both the Console CLI and the REST API seamlessly.
-
