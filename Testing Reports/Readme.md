@@ -1,5 +1,6 @@
+
 <div align="center">
-    
+
 # 🏦 Breakpoint Bank — Testing Reports
 
 </div>
@@ -142,6 +143,8 @@ pie showData
 <a id="automation"></a>
 
 ## 🟩 Automation Testing: DemoBlaze
+
+🔗 **Automation Testing Repository:** [DemoBlazeAutomationTest](https://github.com/Shahd11037/DemoBlazeAutomationTest)
 
 ```mermaid
 flowchart LR
