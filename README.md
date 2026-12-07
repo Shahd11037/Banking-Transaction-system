@@ -2,7 +2,9 @@
 
 # 🏦 Breakpoint Bank — Banking Transaction System
 
-**An enterprise-grade banking backend with a Console CLI, REST API, and Web Dashboard — fully documented, implemented, and tested end to end.**
+**A standalone banking application with a Console CLI, REST API, and Web Dashboard — planned, documented, implemented, and tested end to end.**
+
+[![Live Demo](https://img.shields.io/badge/🚀%20LIVE%20DEMO-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://break-point-bank-production.up.railway.app/)
 
 ![Java](https://img.shields.io/badge/JAVA-17-orange?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/SPRING%20BOOT-3.X-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
@@ -15,26 +17,32 @@
 ![Postman](https://img.shields.io/badge/POSTMAN-API%20TESTING-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
 ![Jira](https://img.shields.io/badge/JIRA-TRACKING-0052CC?style=for-the-badge&logo=jira&logoColor=white)
 
-![Test Cases](https://img.shields.io/badge/Test%20Cases-199-blue)
-![Passed](https://img.shields.io/badge/Passed-190-brightgreen)
-![Failed](https://img.shields.io/badge/Failed-9-red)
-![Pass Rate](https://img.shields.io/badge/Pass%20Rate-95.5%25-purple)
+🎓 **DEPI · Digital Egypt Pioneers Initiative — Track: Software Testing**
 
 </div>
+
+---
+
+![Breakpoint Bank Infographic](./Final%20Presentation%20%26%20Infographic/Breakpoint%20Bank%20Infographic.png)
 
 ---
 
 ## 📋 Table of Contents
 
 - [📖 Project Overview](#-project-overview)
+- [🚀 Live Demo](#-live-demo)
 - [✨ Key Features](#-key-features)
+- [🎯 Scope](#-scope)
 - [🏛️ System Architecture](#️-system-architecture)
+- [🗄️ Database Design](#️-database-design)
+- [🔌 REST API](#-rest-api)
 - [🧰 Technology Stack](#-technology-stack)
+- [🔄 Project Lifecycle](#-project-lifecycle)
 - [🗂️ Repository Structure](#️-repository-structure)
-- [🔄 Project Lifecycle (SDLC)](#-project-lifecycle-sdlc)
-- [🚀 Getting Started](#-getting-started)
+- [📐 Diagrams](#-diagrams)
+- [⚙️ Getting Started](#️-getting-started)
 - [🧪 Testing & Quality Assurance](#-testing--quality-assurance)
-- [🔐 Security & Fraud Detection](#-security--fraud-detection)
+- [🔐 Security & Data Integrity](#-security--data-integrity)
 - [👥 Team](#-team)
 - [📄 License](#-license)
 
@@ -42,56 +50,156 @@
 
 ## 📖 Project Overview
 
-**Breakpoint Bank** is a standalone banking application built on a shared core architecture (**Model**, **Service**, and **Data Access** layers) connected to a **Microsoft SQL Server** database (`BankDB`). The same business logic is exposed through three interfaces:
+**Breakpoint Bank** is a standalone banking application built on a shared core architecture (**Model**, **Service**, and **Data Access** layers) connected to a **Microsoft SQL Server** database. The same core logic is exposed through three interfaces:
 
 | Interface | Description |
 |-----------|-------------|
-| 💻 **Console CLI** | Interactive command-line application for account and transaction management |
-| 🌐 **REST API** | Spring Boot 3 API documented with Swagger UI |
-| 📊 **Web Dashboard** | Bootstrap + Chart.js front end for visual insights |
+| 💻 **Console CLI** | Interactive menu-driven application for customers and administrators (started with the `--console` argument) |
+| 🌐 **REST API** | Spring Boot API documented with Swagger UI at `/swagger-ui.html` |
+| 📊 **Web Dashboard** | Bootstrap + Chart.js front end served by Spring Boot on port `8080` |
 
-This repository is the **complete project package**: it covers every phase of the software lifecycle — from literature review and requirements gathering, through analysis, design, implementation, and testing, to the final presentation. Each folder contains its own `README.md` with full details for that phase.
+**Objective:** enable customers to manage Savings and Checking accounts and perform deposits, withdrawals, and fund transfers accurately and securely, while allowing administrators to supervise activity through audit logs, unlock locked accounts, and run monthly interest and fee cycles.
 
-> 🎓 Developed as the graduation project of the **DEPI (Digital Egypt Pioneers Initiative)** program.
+This repository is the **complete project package**. It follows the project from planning to final delivery, and every folder contains its own `README.md` with the details of that phase.
+
+---
+
+## 🚀 Live Demo
+
+The Web Dashboard is deployed on Railway and publicly accessible:
+
+👉 **[break-point-bank-production.up.railway.app](https://break-point-bank-production.up.railway.app/)**
+
+| Feature | Details |
+|---------|---------|
+| 🔑 Sign In | Log in with your username and password |
+| 🆕 Create Account | Register with username, password, full name, and phone number |
+| 🏦 Claim Code | Optional — use it only if the bank already created an account for you |
+
+> ⚠️ This is a demo deployment for educational purposes. Please do not enter real personal or financial information.
 
 ---
 
 ## ✨ Key Features
 
-- 🏧 **Secure account management** — create, view, update, and manage customer accounts
-- 💸 **Transaction processing** — deposits, withdrawals, and transfers with full validation
-- 🛑 **Daily transaction limit enforcement** — configurable limits per account
-- 🕵️ **Automated fraud detection** — flags suspicious transaction patterns
-- 📝 **Audit logging** — every critical action is recorded for traceability
-- 🧾 **PDF statement generation** — downloadable account statements
-- 📈 **Interactive web dashboard** — charts and summaries built with Chart.js
-- 📚 **Swagger UI** — live, explorable REST API documentation
-- 🐳 **Docker support** — one-command environment with Docker Compose
-- ⚙️ **CI/CD ready** — GitHub Actions workflows included
+**👤 Customers**
+- 🔑 Registration and login with automatic **lockout after 3 consecutive failed attempts**
+- 🏧 Create **Savings** and **Checking** accounts (Checking supports an overdraft limit, default 1000)
+- 💸 **Deposit**, **Withdraw**, and **atomic Transfers** using `BigDecimal` (scale 2, `HALF_UP`)
+- 🛑 **Daily outgoing limit** per account (default 5000, transfers included)
+- 💳 Fee on Checking withdrawals beyond **5 free withdrawals per month**
+- 📜 Transaction history with filters (date range, type, min/max amount) and account statistics
+- 🧾 Statement export to **CSV**, **TXT**, and **PDF**, plus a transactions backup
+- 📈 Dashboard with balance cards, a filterable transaction table, and a monthly Chart.js chart
+
+**🛠️ Administrators**
+- 📝 View the **audit log**
+- 🔓 **Unlock** locked users
+- 💰 Run the **monthly interest** (default 3% annual on Savings) and **fees** cycle
+- 🏦 Create accounts on behalf of a customer using `ownerUsername`
+
+**🕵️ System**
+- 🚨 **Fraud detection:** an operation is flagged `SUSPICIOUS` if its amount is more than 5× the account's average, if more than 5 operations occur within 1 minute, or if it is above a configurable threshold. Flagged operations are **logged but never blocked**.
+- 🗒️ Every sensitive operation is written to the `audit_log` table
+- 🐳 Docker Compose setup and ⚙️ GitHub Actions CI (`mvn -B verify` with JaCoCo coverage)
+
+---
+
+## 🎯 Scope
+
+| ✅ In Scope | ❌ Out of Scope |
+|------------|----------------|
+| User registration and authentication | Real payment gateways and inter-bank integrations |
+| Savings and Checking accounts | Multi-currency accounts |
+| Deposit, Withdraw, atomic Transfer | Loans and credit card management |
+| History, filtering, statistics, exports | Email or SMS notifications |
+| Audit logging and suspicious activity detection | Persistent sessions across restarts (tokens are kept in memory) |
+| Admin operations (audit log, unlock, interest & fees) | |
+| Console, REST API, and Web Dashboard + Manual/Automated QA | |
+
+### User Classes
+
+| User | Privileges |
+|------|-----------|
+| **Guest** | Register and log in only |
+| **Customer** | Create own accounts, deposit, withdraw, transfer, view own history and statements, export. Cannot access other customers' accounts |
+| **Admin** | All customer operations on any account, create accounts for customers, view audit log, unlock users, trigger monthly interest and fees |
 
 ---
 
 ## 🏛️ System Architecture
 
-Breakpoint Bank follows an **N-Tier Layered Architecture** with a single shared core reused by all three interfaces:
+Breakpoint Bank follows an **N-Tier Layered Architecture**. The core (model, service, DAO) has **no Spring dependency**, so `BankService` is shared by the console and the REST layer.
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│   Console CLI      │     REST API      │    Web UI      │   ← Presentation
-├─────────────────────────────────────────────────────────┤
-│                    Service Layer                        │   ← Business Logic
-├─────────────────────────────────────────────────────────┤
-│              DAO Layer (raw JDBC)                       │   ← Data Access
-├─────────────────────────────────────────────────────────┤
-│              Microsoft SQL Server (BankDB)              │   ← Persistence
-└─────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────┐
+│  REST Client ──► Security (TokenAuthFilter)                   │
+├───────────────────────────────────────────────────────────────┤
+│  Presentation: Auth / Account / Transaction / Admin           │
+│  Controllers  (+ GlobalExceptionHandler)                      │
+├───────────────────────────────────────────────────────────────┤
+│  Business:  AuthService · BankService · AuditService          │
+│  (Console CLI plugs in here)  FraudDetectionService           │
+│                               ExportService ──► OpenPDF       │
+├───────────────────────────────────────────────────────────────┤
+│  Data Access (raw JDBC):  AccountDAO · CustomerDAO · UserDAO  │
+│                           TransactionDAO · AuditLogDAO        │
+├───────────────────────────────────────────────────────────────┤
+│  DBConnection (JDBC)  ──►  SQL Server  BankDB                 │
+└───────────────────────────────────────────────────────────────┘
 ```
 
-**Design patterns used:** `Factory` · `Strategy` · `DAO`
+**Design patterns:** `Singleton` (DBConnection) · `Factory` (AccountFactory) · `Strategy` (interest & fee calculation) · `DAO`
 
-📐 Full diagrams (Architecture, Class, ERD, Use Case, Sequence) are available in:
-- [`Requirements Gathering/`](./Requirements%20Gathering)
-- [`System Analysis & Design/`](./System%20Analysis%20%26%20Design)
+**Transfer flow:** validate input → acquire per-account locks in ascending account-number order (prevents deadlock) → start JDBC transaction → `SELECT … FOR UPDATE` → debit + credit + record transactions → commit (or rollback) → fraud check → audit log → release locks.
+
+---
+
+## 🗄️ Database Design
+
+Data is stored in Microsoft SQL Server (`BankDB`; tests run on a separate `BankDB_Test`). Tables are created by `schema.sql` only if they do not already exist.
+
+| Table | Purpose |
+|-------|---------|
+| `users` | Login credentials (BCrypt hash), role, failed-attempts counter, lock status |
+| `customers` | Customer name and phone number |
+| `accounts` | Savings and Checking accounts, balance, overdraft limit, owner |
+| `transactions` | Every deposit, withdrawal, and transfer |
+| `audit_log` | Sensitive operations and their `SUSPICIOUS` flag |
+
+---
+
+## 🔌 REST API
+
+Full interactive documentation is available in **Swagger UI** at `/swagger-ui.html`.
+
+| Method & Path | Access | Purpose |
+|---------------|--------|---------|
+| `POST /api/auth/register` · `/login` · `/logout` | Public (logout needs token) | Authentication |
+| `POST /api/accounts` | Customer, Admin | Create an account (`ownerUsername` for Admin only) |
+| `GET /api/accounts` | Customer (own), Admin (all) | List accounts |
+| `GET /api/accounts/{number}` | Owner, Admin | Account details and balance |
+| `POST /api/accounts/{number}/deposit` | Owner, Admin | Deposit |
+| `POST /api/accounts/{number}/withdraw` | Owner, Admin | Withdraw |
+| `POST /api/transfer` | Owner, Admin | Transfer between accounts |
+| `GET /api/accounts/{number}/history` | Owner, Admin | Filtered transaction history |
+| `GET /api/accounts/{number}/stats` | Owner, Admin | Account statistics |
+| `GET /api/accounts/{number}/statement.pdf` | Owner, Admin | PDF statement |
+| `GET /api/admin/audit-log` | Admin | View audit log |
+| `POST /api/admin/users/{username}/unlock` | Admin | Unlock a user |
+| `POST /api/admin/interest` | Admin | Apply monthly interest and fees |
+
+**Error responses** are JSON `{timestamp, status, error, message, path}` with these codes:
+
+| Code | Meaning |
+|------|---------|
+| `400` | Invalid amount |
+| `401` | Authentication failed / missing or expired token |
+| `403` | Access denied |
+| `404` | Account not found |
+| `422` | Insufficient funds / daily limit exceeded |
+| `423` | Account locked |
+| `500` | Any other error |
 
 ---
 
@@ -99,83 +207,154 @@ Breakpoint Bank follows an **N-Tier Layered Architecture** with a single shared 
 
 | Category | Technologies |
 |----------|--------------|
-| **Language** | Java 17 |
-| **Framework** | Spring Boot 3.x |
-| **Database** | Microsoft SQL Server 2022 (raw JDBC) |
-| **Build Tool** | Maven |
+| **Language & Build** | Java 17, Maven |
+| **Framework** | Spring Boot 3.x (Web, Validation), springdoc-openapi |
+| **Database** | Microsoft SQL Server 2022 via raw JDBC (`mssql-jdbc`) — no JPA/Hibernate |
+| **Security** | jBCrypt, token-based sessions (no full Spring Security) |
+| **Export** | OpenPDF |
+| **Logging** | SLF4J + Logback |
 | **Front End** | Bootstrap, Chart.js |
-| **API Docs** | Swagger UI |
-| **Containerization** | Docker, Docker Compose |
-| **Unit / Integration Testing** | JUnit 5, Mockito, MockMvc |
-| **UI Automation** | Selenium WebDriver, TestNG |
-| **API Testing** | Postman |
+| **Containers** | Docker, Docker Compose |
+| **Testing** | JUnit 5, Mockito, MockMvc, JaCoCo, Selenium WebDriver, TestNG, Postman |
 | **Project Tracking** | Jira |
-| **CI/CD** | GitHub Actions |
+| **Version Control & CI** | GitHub, GitHub Actions |
+
+---
+
+## 🔄 Project Lifecycle
+
+The project followed the phases below. Each phase has its own folder, and its output feeds the next phase. Dates are from the project plan (October – December 2026).
+
+```
+Planning ➜ Literature Review ➜ Requirements ➜ Analysis & Design ➜ Implementation ➜ Testing ➜ Final Presentation
+```
+
+| # | Phase | DEPI Industry | DEPI | Folder | Key Deliverables |
+|---|-------|---------------|------|--------|------------------|
+| 1 | **Project Planning & Management** | 2 Oct 2026 | 16 Oct 2026 | [`Project Planning & Management`](./Project%20Planning%20%26%20Management) | Project plan, scope, team roles, timeline, tools, risk matrix |
+| 2 | **Literature Review** | 9 Oct 2026 | 16 Oct 2026 | [`Literature Review`](./Literature%20Review) | Research on banking systems, security, Java/Spring Boot, Selenium, Postman |
+| 3 | **Requirements Gathering** | 9 Oct 2026 | 16 Oct 2026 | [`Requirements Gathering`](./Requirements%20Gathering) | Complete SRS (FR-01–FR-67, NFR-01–NFR-26) and diagrams |
+| 4 | **System Analysis & Design** | 9 Oct 2026 | 6 Nov 2026 | [`System Analysis & Design`](./System%20Analysis%20%26%20Design) | Use Case, Class, Architecture, and ERD diagrams |
+| 5 | **Implementation** | 16 Oct 2026 | 30 Nov 2026 | [`Implementation/Breakpoint-Bank`](./Implementation/Breakpoint-Bank) | Working Java/Spring Boot application, schema, Docker, README |
+| 6 | **Testing Reports** | 16 Oct 2026 | 4 Dec 2026 | [`Testing Reports`](./Testing%20Reports) | Test plan, test cases, bug reports, test summary |
+| 7 | **Final Presentation & Infographic** | 16 Oct 2026 | 4 Dec 2026 | [`Final Presentation & Infographic`](./Final%20Presentation%20%26%20Infographic) | Final slides and project infographic |
 
 ---
 
 ## 🗂️ Repository Structure
 
+Folders are listed in lifecycle order (GitHub itself displays them alphabetically).
+
 ```
 Banking-Transaction-system/
 │
-├── 📁 Literature Review/
-├── 📁 Project Planning & Management/
-├── 📁 Requirements Gathering/
-├── 📁 System Analysis & Design/
-├── 📁 Implementation/
+├── 📄 README.md                                   ← You are here
+│
+├── 📁 Project Planning & Management/              ← 1️⃣ Plan the project
+│   ├── Project Planning & Management - Breakpoint Bank .pdf
+│   └── Readme.md
+│
+├── 📁 Literature Review/                          ← 2️⃣ Research the domain
+│   ├── Litrature Review.pdf
+│   └── Readme.md
+│
+├── 📁 Requirements Gathering/                     ← 3️⃣ Define what to build
+│   ├── Requirements Gathering.pdf                    (SRS document)
+│   ├── Use Case Diagram.png
+│   ├── Sequece Diagram.drawio.png
+│   ├── Architecture Diagram 1.drawio.png
+│   ├── ERD.png
+│   └── Readme.md
+│
+├── 📁 System Analysis & Design/                   ← 4️⃣ Design how to build it
+│   ├── System Analysis & Design.pdf
+│   ├── Use Case Diagram.png
+│   ├── Class Diagram .drawio.png
+│   ├── Architecture Diagram 1.drawio.png
+│   ├── ERD Diagram .drawio.png
+│   ├── ERD.png
+│   └── Readme.md
+│
+├── 📁 Implementation/                             ← 5️⃣ Build it
 │   └── 📁 Breakpoint-Bank/
-│       ├── .github/workflows/
-│       ├── docs/
-│       ├── sql/
-│       ├── src/
-│       ├── .env.example
+│       ├── .github/workflows/                        (CI pipeline)
+│       ├── docs/                                     (project documentation)
+│       ├── sql/                                      (database schema & scripts)
+│       ├── src/                                      (Java source code & tests)
+│       ├── .env.example                              (environment variables template)
+│       ├── .gitignore
 │       ├── Dockerfile
 │       ├── docker-compose.yml
-│       └── pom.xml
-├── 📁 Testing Reports/
-├── 📁 Final Presentation & Infographic/
-└── 📄 README.md
+│       ├── pom.xml
+│       └── README.md
+│
+├── 📁 Testing Reports/                            ← 6️⃣ Verify it
+│   ├── Testing Report DEPI.pdf
+│   ├── Testing Report DEPI.docx
+│   └── Readme.md
+│
+└── 📁 Final Presentation & Infographic/           ← 7️⃣ Present it
+    ├── Breakpoint Bank Infographic.pdf
+    ├── Breakpoint Bank Infographic.png
+    └── Readme.md
 ```
-
-| # | Folder | What's Inside |
-|---|--------|---------------|
-| 1 | [📚 Literature Review](./Literature%20Review) | Research on banking system architecture, security controls, and the testing stack (Selenium, TestNG, Postman) |
-| 2 | [📊 Project Planning & Management](./Project%20Planning%20%26%20Management) | Scope, objectives, team roles, timeline, tools, and risk mitigation plan |
-| 3 | [📋 Requirements Gathering](./Requirements%20Gathering) | Software Requirements Specification (SRS), Use Case, Sequence, ERD, and Architecture diagrams |
-| 4 | [📐 System Analysis & Design](./System%20Analysis%20%26%20Design) | Class diagram, ERD, architecture, use cases, and the full design document |
-| 5 | [💻 Implementation](./Implementation/Breakpoint-Bank) | Complete source code, SQL scripts, Docker setup, CI workflows, and docs |
-| 6 | [🧪 Testing Reports](./Testing%20Reports) | Manual, automation, and API testing reports (199 test cases) |
-| 7 | [🎤 Final Presentation & Infographic](./Final%20Presentation%20%26%20Infographic) | Final presentation deck and project infographic (PDF + PNG) |
 
 ---
 
-## 🔄 Project Lifecycle (SDLC)
+## 📐 Diagrams
 
-```mermaid
-flowchart LR
-    A[📚 Literature Review] --> B[📊 Planning & Management]
-    B --> C[📋 Requirements Gathering]
-    C --> D[📐 Analysis & Design]
-    D --> E[💻 Implementation]
-    E --> F[🧪 Testing]
-    F --> G[🎤 Final Presentation]
-```
+<details>
+<summary><b>🧑‍💼 Use Case Diagram</b></summary>
+<br>
 
-Each phase produced documented deliverables that feed directly into the next one, ensuring full traceability from requirement to test case.
+![Use Case Diagram](./System%20Analysis%20%26%20Design/Use%20Case%20Diagram.png)
+
+</details>
+
+<details>
+<summary><b>🧩 Class Diagram</b></summary>
+<br>
+
+![Class Diagram](./System%20Analysis%20%26%20Design/Class%20Diagram%20.drawio.png)
+
+</details>
+
+<details>
+<summary><b>🏛️ Architecture Diagram</b></summary>
+<br>
+
+![Architecture Diagram](./System%20Analysis%20%26%20Design/Architecture%20Diagram%201.drawio.png)
+
+</details>
+
+<details>
+<summary><b>🗄️ Entity Relationship Diagram (ERD)</b></summary>
+<br>
+
+![ERD](./System%20Analysis%20%26%20Design/ERD.png)
+
+</details>
+
+<details>
+<summary><b>🔄 Sequence Diagram (Transfer)</b></summary>
+<br>
+
+![Sequence Diagram](./Requirements%20Gathering/Sequece%20Diagram.drawio.png)
+
+</details>
 
 ---
 
-## 🚀 Getting Started
+## ⚙️ Getting Started
 
-> The full implementation guide lives in [`Implementation/Breakpoint-Bank/README.md`](./Implementation/Breakpoint-Bank). Below is a quick-start summary.
+> The full guide is in [`Implementation/Breakpoint-Bank/README.md`](./Implementation/Breakpoint-Bank). Below is a quick start.
 
 ### ✅ Prerequisites
 
-- Java 17+
+- Java 17
 - Maven 3.8+
 - Docker & Docker Compose
-- (Optional) Microsoft SQL Server 2022 if running without Docker
+- (Optional) Microsoft SQL Server 2022 with **TCP/IP enabled**, if running without Docker
 
 ### 🐳 Run with Docker (recommended)
 
@@ -184,76 +363,105 @@ Each phase produced documented deliverables that feed directly into the next one
 git clone https://github.com/Shahd11037/Banking-Transaction-system.git
 cd Banking-Transaction-system/Implementation/Breakpoint-Bank
 
-# 2. Configure environment variables
+# 2. Configure environment variables (set DB_PASSWORD)
 cp .env.example .env
-# then edit .env with your own values (DB password, etc.)
 
-# 3. Build and start all services
+# 3. Build and start the database and the application
 docker compose up --build
 ```
+
+Docker Compose waits until SQL Server is healthy, creates `BankDB` if it does not exist, and starts the app on port **8080** with a persistent volume for data and exports.
 
 ### 🛠️ Run locally with Maven
 
 ```bash
 cd Implementation/Breakpoint-Bank
 
-# Build the project
 mvn clean install
 
-# Run the Spring Boot application
+# Web server + REST API + Web Dashboard (default, port 8080)
 mvn spring-boot:run
+
+# Console application
+mvn spring-boot:run -Dspring-boot.run.arguments=--console
 ```
 
-> 🗄️ Database scripts are located in the [`sql/`](./Implementation/Breakpoint-Bank/sql) folder.
+### 🔗 Useful URLs (local)
 
-### 🌍 Live Demo
+| Resource | URL |
+|----------|-----|
+| Web Dashboard | `http://localhost:8080` |
+| Swagger UI | `http://localhost:8080/swagger-ui.html` |
 
-🔗 *Add your live demo link here.*
+> 🗄️ Database scripts are in the [`sql/`](./Implementation/Breakpoint-Bank/sql) folder. A default `ADMIN` user (`admin`) is created on first start if none exists; see the implementation README for credentials. The database password comes from the `DB_PASSWORD` environment variable or the `.env` file.
 
 ---
 
 ## 🧪 Testing & Quality Assurance
 
-The system went through a full QA cycle combining **manual**, **automated UI**, **API**, and **unit/integration** testing.
+### 1) Application tests (Breakpoint Bank)
 
-| Metric | Result |
-|--------|--------|
-| 🧾 Total Test Cases | **199** |
-| ✅ Passed | **190** |
-| ❌ Failed | **9** |
-| 📈 Pass Rate | **95.5%** |
+| Area | Details |
+|------|---------|
+| **Unit & integration** | JUnit 5, Mockito, MockMvc |
+| **UI automation** | Selenium WebDriver (stable `id` attributes on every interactive element) |
+| **Coverage** | JaCoCo — the build fails below **70%** coverage (target 80%) |
+| **Isolation** | Tests run against a separate `BankDB_Test` database and never touch `BankDB` |
+| **CI** | GitHub Actions runs `mvn -B verify` and publishes the JaCoCo report |
 
-| Testing Type | Tools |
-|--------------|-------|
-| Unit & Integration | JUnit 5, Mockito, MockMvc |
-| UI Automation | Selenium WebDriver + TestNG |
-| API Functional & Negative Testing | Postman |
-| Defect Tracking | Jira |
+### 2) DEPI Testing Report (practice applications)
 
-📄 Detailed reports: [`Testing Reports/`](./Testing%20Reports) (available as `.pdf` and `.docx`).
+As part of the **Software Testing** track, the team performed manual, UI automation, and API testing on three practice applications. Full details are in [`Testing Reports`](./Testing%20Reports).
+
+| Testing Type | Application | Tools | Test Cases | Passed | Failed |
+|--------------|-------------|-------|-----------:|-------:|-------:|
+| 🖐️ Manual | Demo Web Shop | Jira | 139 | 130 | 9 |
+| 🤖 UI Automation | DemoBlaze | Java, Selenium WebDriver, TestNG, Maven (Page Object Model) | 28 | 28 | 0 |
+| 🔌 API | Trello API | Postman | 32 | 32 | 0 |
+| **Total** | | | **199** | **190** | **9** |
+
+**Pass rate: 95.5% (190 / 199)**
+
+**Defects:** 9 defects found in Demo Web Shop — **0 Critical, 0 High, 3 Medium, 6 Low**. All are marked **Done** in Jira. Six relate to input validation (names, card holder name, phone, postal code, newsletter email); the other three relate to search error handling, the cart counter, and the wishlist button.
+
+**Manual testing modules:** Product Discovery & Catalog · Authentication & Customer Profile · Shopping Cart & Wishlist · Checkout & Order Management · Customer Engagement & Product Interactions · Navigation, Newsletter & Address Management.
+
+**Environment:** Windows 11 · Chrome, Edge · Java · Selenium WebDriver + TestNG · Postman.
+
+**Next steps:** retest the fixed defects, add input validation on the affected fields, and keep the failed scenarios in the regression suite.
 
 ---
 
-## 🔐 Security & Fraud Detection
+## 🔐 Security & Data Integrity
 
-- 🔑 Secure authentication and controlled access to account operations
-- 🛡️ Input validation on all layers to prevent invalid and malicious data
-- 🧱 Parameterized JDBC queries to protect against SQL injection
-- 🚨 Automated fraud detection rules for suspicious activity
-- 🗒️ Audit trail of critical operations
-- 🔒 Secrets managed via environment variables (`.env`), never committed to source control
+- 🔑 Passwords are stored only as **BCrypt hashes** and are never logged
+- 🔒 **Account lockout** after 3 consecutive failed logins; unlocking is an admin operation (`HTTP 423` for locked users)
+- 🎟️ **Token-based authentication** (random UUID with expiry); tokens are invalidated on logout and kept in memory
+- 🛡️ **Ownership checks** — customers can access only their own accounts (`HTTP 403` otherwise)
+- 🧱 All SQL uses **`PreparedStatement`** — no string concatenation of user input
+- ✅ Request DTOs validated with Jakarta Validation
+- 💰 Money uses **`BigDecimal` (scale 2, `HALF_UP`)** everywhere — never floating-point
+- 🔁 Transfers are **atomic JDBC transactions** (commit / rollback) with ordered per-account locks and database row locks to prevent race conditions and deadlocks
+- 🚨 Suspicious activity is flagged `SUSPICIOUS` and stored in the audit log
+- 🗝️ No secrets are hard-coded; `DB_PASSWORD` comes from the environment or `.env`
+
+### 📋 Requirements at a glance
+
+The full SRS contains **67 functional requirements (FR-01 – FR-67)** and **26 non-functional requirements (NFR-01 – NFR-26)**, with a traceability matrix linking requirements to test cases. See [`Requirements Gathering`](./Requirements%20Gathering).
 
 ---
 
 ## 👥 Team
 
-| Name | Role |
-|------|------|
-| *Team member 1* | *Role* |
-| *Team member 2* | *Role* |
-| *Team member 3* | *Role* |
+| Member | Role | Contributions |
+|--------|------|---------------|
+| **Mustafa Mohamed** | Requirements Analyst (Transactions & Admin) & QA Engineer | SRS functional requirements for Transactions, History, Export & Administration (FR-22 – FR-44); manual QA (Product Discovery & Catalog, Navigation, Newsletter & Address Management); UI automation (Home page & catalog) |
+| **Rawan Khaled** | Project Manager & QA Engineer | Project planning & management; SRS Interfaces & Traceability Matrix (FR-45 – FR-67, NFR-01 – NFR-26); manual QA (Customer Engagement & Product Interactions); UI automation (Sign-up flow) |
+| **Mariam Ayman** | Documentation Lead & QA Engineer | Initial SRS (Introduction, Scope, Overall Description, User Classes); manual QA (Authentication & Customer Profile); UI automation (Login & Logout flow) |
+| **Jody Ahmed** | Requirements Analyst (Auth & Accounts) & QA Engineer | SRS functional requirements for Authentication & Account Management (FR-01 – FR-21); manual & UI automation (Shopping Cart & Wishlist) |
+| **Shahd Hussein** | Repository Lead & Requirements Analyst | Core repository coordination; SRS for Audit/Fraud, Console, REST/Web UI & Non-Functional Requirements; manual & UI automation (Checkout & Product modules) |
 
-> ✏️ Fill in the team members and roles (see [`Project Planning & Management`](./Project%20Planning%20%26%20Management) for the full breakdown).
+> 📌 Full details are in [`Project Planning & Management`](./Project%20Planning%20%26%20Management).
 
 ---
 
