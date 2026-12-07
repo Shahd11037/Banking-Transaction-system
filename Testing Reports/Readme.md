@@ -51,3 +51,8 @@ flowchart LR
     F --> H
     G --> H
     classDef man fill:#1F4E79,color:#fff,stroke:#1F4E79
+    classDef auto fill:#2E6B30,color:#fff,stroke:#2E6B30
+    classDef api fill:#5B2C83,color:#fff,stroke:#5B2C83
+    class D man
+    class E auto
+    class F api
