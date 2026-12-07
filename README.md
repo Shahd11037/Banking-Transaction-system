@@ -1,9 +1,11 @@
+<a id="top"></a>
+
 <div align="center">
 
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="./Final%20Presentation%20%26%20Infographic/Screenshot%202026-12-07%20150210.png" alt="DEPI - Digital Egypt Pioneers Initiative" height="130">
+      <img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Screenshot%202026-12-07%20150210.png" alt="DEPI - Digital Egypt Pioneers Initiative" height="130">
     </td>
     <td align="center" width="50%">
       <h1>🏦 Breakpoint Bank</h1>
@@ -11,7 +13,7 @@
       <sub>Console CLI · REST API · Web Dashboard</sub>
     </td>
     <td align="center" width="25%">
-      <img src=".Final Presentation & Infographic/Breakpoint  logo v8.png.png" alt="Breakpoint - Split Pillar" height="130">
+      <img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Breakpoint%20logo%20v8.png" alt="Breakpoint - Split Pillar" height="130">
     </td>
   </tr>
 </table>
@@ -20,6 +22,7 @@
 
 [![Live Demo](https://img.shields.io/badge/🚀%20LIVE%20DEMO-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://break-point-bank-production.up.railway.app/)
 [![DemoBlaze Automation](https://img.shields.io/badge/🤖%20UI%20AUTOMATION-DemoBlaze%20Repo-43B02A?style=for-the-badge&logo=selenium&logoColor=white)](https://github.com/Shahd11037/DemoBlazeAutomationTest)
+[![Swagger](https://img.shields.io/badge/📘%20API%20DOCS-Swagger%20UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](#-rest-api)
 
 ![Java](https://img.shields.io/badge/JAVA-17-orange?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/SPRING%20BOOT-3.X-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
@@ -38,7 +41,17 @@
 
 ---
 
-![Breakpoint Bank Infographic](./Final%20Presentation%20%26%20Infographic/Breakpoint%20Bank%20Infographic.png)
+<div align="center">
+
+| 📑 **67** | 🧩 **26** | 🔌 **15** | 🗄️ **5** | 🧪 **199** | ✅ **95.5%** |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Functional requirements | Non-functional requirements | REST endpoints | Database tables | Test cases (practice apps) | Pass rate |
+
+</div>
+
+---
+
+![Breakpoint Bank Infographic](https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Breakpoint%20Bank%20Infographic.png)
 
 ---
 
@@ -46,6 +59,7 @@
 
 - [📖 Project Overview](#-project-overview)
 - [🚀 Live Demo](#-live-demo)
+- [⚡ Quick Start](#-quick-start)
 - [✨ Key Features](#-key-features)
 - [🎯 Scope](#-scope)
 - [🏛️ System Architecture](#️-system-architecture)
@@ -78,6 +92,8 @@
 
 This repository is the **complete project package**. It follows the project from planning to final delivery, and every folder contains its own `README.md` with the details of that phase.
 
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
 ---
 
 ## 🚀 Live Demo
@@ -96,28 +112,59 @@ The Web Dashboard is deployed on Railway and publicly accessible:
 
 ---
 
+## ⚡ Quick Start
+
+```bash
+git clone https://github.com/Shahd11037/Banking-Transaction-system.git
+cd Banking-Transaction-system/Implementation/Breakpoint-Bank
+cp .env.example .env          # set DB_PASSWORD
+docker compose up --build     # app on http://localhost:8080
+```
+
+Then open **`http://localhost:8080`** for the dashboard or **`http://localhost:8080/swagger-ui.html`** for the API docs.
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
+---
+
 ## ✨ Key Features
 
-**👤 Customers**
+<table>
+<tr>
+<td valign="top" width="33%">
+
+### 👤 Customers
 - 🔑 Registration and login with automatic **lockout after 3 consecutive failed attempts**
 - 🏧 Create **Savings** and **Checking** accounts (Checking supports an overdraft limit, default 1000)
 - 💸 **Deposit**, **Withdraw**, and **atomic Transfers** using `BigDecimal` (scale 2, `HALF_UP`)
 - 🛑 **Daily outgoing limit** per account (default 5000, transfers included)
 - 💳 Fee on Checking withdrawals beyond **5 free withdrawals per month**
-- 📜 Transaction history with filters (date range, type, min/max amount) and account statistics
+- 📜 History with filters (date range, type, min/max amount) and account statistics
 - 🧾 Statement export to **CSV**, **TXT**, and **PDF**, plus a transactions backup
-- 📈 Dashboard with balance cards, a filterable transaction table, and a monthly Chart.js chart
+- 📈 Dashboard with balance cards, a filterable table, and a monthly Chart.js chart
 
-**🛠️ Administrators**
+</td>
+<td valign="top" width="33%">
+
+### 🛠️ Administrators
 - 📝 View the **audit log**
 - 🔓 **Unlock** locked users
 - 💰 Run the **monthly interest** (default 3% annual on Savings) and **fees** cycle
 - 🏦 Create accounts on behalf of a customer using `ownerUsername`
 
-**🕵️ System**
+</td>
+<td valign="top" width="33%">
+
+### 🕵️ System
 - 🚨 **Fraud detection:** an operation is flagged `SUSPICIOUS` if its amount is more than 5× the account's average, if more than 5 operations occur within 1 minute, or if it is above a configurable threshold. Flagged operations are **logged but never blocked**.
 - 🗒️ Every sensitive operation is written to the `audit_log` table
 - 🐳 Docker Compose setup and ⚙️ GitHub Actions CI (`mvn -B verify` with JaCoCo coverage)
+
+</td>
+</tr>
+</table>
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
 
 ---
 
@@ -147,27 +194,39 @@ The Web Dashboard is deployed on Railway and publicly accessible:
 
 Breakpoint Bank follows an **N-Tier Layered Architecture**. The core (model, service, DAO) has **no Spring dependency**, so `BankService` is shared by the console and the REST layer.
 
-```
-┌───────────────────────────────────────────────────────────────┐
-│  REST Client ──► Security (TokenAuthFilter)                   │
-├───────────────────────────────────────────────────────────────┤
-│  Presentation: Auth / Account / Transaction / Admin           │
-│  Controllers  (+ GlobalExceptionHandler)                      │
-├───────────────────────────────────────────────────────────────┤
-│  Business:  AuthService · BankService · AuditService          │
-│  (Console CLI plugs in here)  FraudDetectionService           │
-│                               ExportService ──► OpenPDF       │
-├───────────────────────────────────────────────────────────────┤
-│  Data Access (raw JDBC):  AccountDAO · CustomerDAO · UserDAO  │
-│                           TransactionDAO · AuditLogDAO        │
-├───────────────────────────────────────────────────────────────┤
-│  DBConnection (JDBC)  ──►  SQL Server  BankDB                 │
-└───────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    CLIENT["🌐 REST Client / Web Dashboard"] --> SEC["🔐 Security<br/>TokenAuthFilter"]
+    CLI["💻 Console CLI"] --> BIZ
+    SEC --> PRES["Presentation<br/>Auth · Account · Transaction · Admin Controllers<br/>+ GlobalExceptionHandler"]
+    PRES --> BIZ["Business<br/>AuthService · BankService · AuditService<br/>FraudDetectionService · ExportService → OpenPDF"]
+    BIZ --> DAO["Data Access (raw JDBC)<br/>AccountDAO · CustomerDAO · UserDAO<br/>TransactionDAO · AuditLogDAO"]
+    DAO --> CONN["DBConnection (JDBC)"]
+    CONN --> DB[("🗄️ SQL Server<br/>BankDB")]
 ```
 
 **Design patterns:** `Singleton` (DBConnection) · `Factory` (AccountFactory) · `Strategy` (interest & fee calculation) · `DAO`
 
-**Transfer flow:** validate input → acquire per-account locks in ascending account-number order (prevents deadlock) → start JDBC transaction → `SELECT … FOR UPDATE` → debit + credit + record transactions → commit (or rollback) → fraud check → audit log → release locks.
+### 🔁 Transfer flow
+
+```mermaid
+flowchart LR
+    A["Validate input"] --> B["Acquire per-account locks<br/>(ascending account number)"]
+    B --> C["Start JDBC transaction"]
+    C --> D["SELECT … FOR UPDATE"]
+    D --> E["Debit + Credit<br/>+ record transactions"]
+    E --> F{"Success?"}
+    F -- yes --> G["Commit"]
+    F -- no --> H["Rollback"]
+    G --> I["Fraud check"]
+    H --> J["Release locks"]
+    I --> K["Audit log"]
+    K --> J
+```
+
+> Locks are always taken in ascending account-number order, which prevents deadlocks between concurrent transfers.
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
 
 ---
 
@@ -217,6 +276,8 @@ Full interactive documentation is available in **Swagger UI** at `/swagger-ui.ht
 | `423` | Account locked |
 | `500` | Any other error |
 
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
 ---
 
 ## 🧰 Technology Stack
@@ -241,8 +302,9 @@ Full interactive documentation is available in **Swagger UI** at `/swagger-ui.ht
 
 The project followed the phases below. Each phase has its own folder, and its output feeds the next phase. Dates are from the project plan (October – December 2026).
 
-```
-Planning ➜ Literature Review ➜ Requirements ➜ Analysis & Design ➜ Implementation ➜ Testing ➜ Final Presentation
+```mermaid
+flowchart LR
+    P1["1️⃣ Planning"] --> P2["2️⃣ Literature<br/>Review"] --> P3["3️⃣ Requirements"] --> P4["4️⃣ Analysis<br/>& Design"] --> P5["5️⃣ Implementation"] --> P6["6️⃣ Testing"] --> P7["7️⃣ Final<br/>Presentation"]
 ```
 
 | # | Phase | DEPI Industry | DEPI | Folder | Key Deliverables |
@@ -254,6 +316,8 @@ Planning ➜ Literature Review ➜ Requirements ➜ Analysis & Design ➜ Implem
 | 5 | **Implementation** | 16 Oct 2026 | 30 Nov 2026 | [`Implementation/Breakpoint-Bank`](./Implementation/Breakpoint-Bank) | Working Java/Spring Boot application, schema, Docker, README |
 | 6 | **Testing Reports** | 16 Oct 2026 | 4 Dec 2026 | [`Testing Reports`](./Testing%20Reports) | Test plan, test cases, bug reports, test summary |
 | 7 | **Final Presentation & Infographic** | 16 Oct 2026 | 4 Dec 2026 | [`Final Presentation & Infographic`](./Final%20Presentation%20%26%20Infographic) | Final slides and project infographic |
+
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
 
 ---
 
@@ -364,6 +428,8 @@ Banking-Transaction-system/
 
 </details>
 
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
 ---
 
 ## ⚙️ Getting Started
@@ -451,6 +517,8 @@ As part of the **Software Testing** track, the team performed manual, UI automat
 
 **Next steps:** retest the fixed defects, add input validation on the affected fields, and keep the failed scenarios in the regression suite.
 
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
 ---
 
 ## 🤖 UI Automation Repository (DemoBlaze)
@@ -507,6 +575,8 @@ git clone https://github.com/Shahd11037/DemoBlazeAutomationTest.git
 
 The full SRS contains **67 functional requirements (FR-01 – FR-67)** and **26 non-functional requirements (NFR-01 – NFR-26)**, with a traceability matrix linking requirements to test cases. See [`Requirements Gathering`](./Requirements%20Gathering).
 
+<div align="right"><a href="#top">⬆️ Back to top</a></div>
+
 ---
 
 ## 👥 Team
@@ -525,18 +595,20 @@ The full SRS contains **67 functional requirements (FR-01 – FR-67)** and **26 
 
 ## 📄 License
 
-This project was developed for educational purposes as part of the **DEPI** program. Add your preferred license here (e.g., MIT).
+This project was developed for educational purposes as part of the **DEPI** program.
 
 ---
 
 <div align="center">
 
-<img src="./Final%20Presentation%20%26%20Infographic/Screenshot%202026-12-07%20150210.png" alt="DEPI" height="60">
+<img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Screenshot%202026-12-07%20150210.png" alt="DEPI" height="60">
 &nbsp;&nbsp;&nbsp;&nbsp;
-<img src="./Final%20Presentation%20%26%20Infographic/Breakpoint%20logo%20v8.png" alt="Breakpoint" height="60">
+<img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Breakpoint%20logo%20v8.png" alt="Breakpoint" height="60">
 
 ⭐ If you found this project useful, consider giving it a star!
 
 **Built with ❤️ by the Breakpoint Bank team**
+
+<a href="#top">⬆️ Back to top</a>
 
 </div>
