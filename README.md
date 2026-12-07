@@ -11,7 +11,7 @@
       <sub>Console CLI · REST API · Web Dashboard</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./Final%20Presentation%20%26%20Infographic/Breakpoint%20logo%20v8.png" alt="Breakpoint - Split Pillar" height="130">
+      <img src=".Final Presentation & Infographic/Breakpoint  logo v8.png.png" alt="Breakpoint - Split Pillar" height="130">
     </td>
   </tr>
 </table>
