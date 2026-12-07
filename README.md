@@ -5,7 +5,7 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Screenshot%202026-12-07%20150210.png" alt="DEPI - Digital Egypt Pioneers Initiative" height="130">
+      <img src="assets/depi-logo.png" alt="DEPI - Digital Egypt Pioneers Initiative" height="130">
     </td>
     <td align="center" width="50%">
       <h1>🏦 Breakpoint Bank</h1>
@@ -13,7 +13,7 @@
       <sub>Console CLI · REST API · Web Dashboard</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Breakpoint%20logov8%20.png" alt="Breakpoint - Split Pillar" height="130">
+      <img src="assets/breakpoint-logo.png" alt="Breakpoint - Split Pillar" height="130">
     </td>
   </tr>
 </table>
@@ -51,7 +51,7 @@
 
 ---
 
-![Breakpoint Bank Infographic](https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Breakpoint%20Bank%20Infographic.png)
+![Breakpoint Bank Infographic](./Final%20Presentation%20%26%20Infographic/Breakpoint%20Bank%20Infographic.png)
 
 ---
 
@@ -330,6 +330,10 @@ Banking-Transaction-system/
 │
 ├── 📄 README.md                                   ← You are here
 │
+├── 📁 assets/                                     (README logos)
+│   ├── depi-logo.png
+│   └── breakpoint-logo.png
+│
 ├── 📁 Project Planning & Management/              ← 1️⃣ Plan the project
 │   ├── Project Planning & Management - Breakpoint Bank .pdf
 │   └── Readme.md
@@ -601,9 +605,9 @@ This project was developed for educational purposes as part of the **DEPI** prog
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Screenshot%202026-12-07%20150210.png" alt="DEPI" height="60">
+<img src="assets/depi-logo.png" alt="DEPI" height="60">
 &nbsp;&nbsp;&nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/Shahd11037/Banking-Transaction-system/main/Final%20Presentation%20%26%20Infographic/Breakpoint%20logo%20v8.png" alt="Breakpoint" height="60">
+<img src="assets/breakpoint-logo.png" alt="Breakpoint" height="60">
 
 ⭐ If you found this project useful, consider giving it a star!
 
