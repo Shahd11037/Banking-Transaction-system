@@ -12,7 +12,7 @@
       <h3>Banking Transaction System</h3>
       <sub>Console CLI · REST API · Web Dashboard</sub>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="50%">
       <img src="Final Presentation & Infographic/Breakpoint  logo v8.png" alt="Breakpoint - Split Pillar" height="130">
     </td>
   </tr>
